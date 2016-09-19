@@ -2,7 +2,56 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - MarkEight - SEPTEMBER 15, 2016
+MarkEight CHANGELOG:
+- fixed deep idle powercollapse for cpus.
+- better Krait cpu power regulation (updated driver).
+UPDATES - MarkSeven - SEPTEMBER 15, 2016
+MarkSeven CHANGELOG:
+- This release fixes a bug in the cpufreq driver code that was introduced in the last version, making it perfectly okay to switch governors on the fly without worry of a kernel panic. I won't get into the technical details, but let's just say that I have to be far more cautious regarding cpu/scheduling updates from here on in. What you may lose in "smooth" performance, you will gain stability, dependability, and battery life gains from this release.
+- cpuidle, sleeping has faster response time
+- msm BAM driver resets asyncronously, hopefully helping with mdm modem airplane mode issue (modem sleeping is my goal for next release)
+-dma/cma/memmap stability fixes.
+- DISABLED kernel mode neon, it was a difficult decision to make given that you've all gotten used to its snappiness by now, i'm sure, but the stability is impossible to ignore. It has always been an experimental feature and I gotta make this thing more consistent.
+-Disabled Google "Snappy" compression, I had tested it last version and am not impressed with it compared to other compression types.
+- The install script makes a cool arc reactor graphic because fun.
+- new led colors
+- more features to come next release, this was another bring-up build
+UPDATES - MarkSix - SEPTEMBER 12, 2016
+MarkSix CHANGELOG:
+- This release focusses mainly on stability and default settings that are balanced, so that all users can benefit from it. I don't care if you think it takes too long to boot, because that is better than a full-throttle boot sequence that some devices' binnings/hardware cannot handle.
+- Removed CM gamma control, it literally stopped doing anything after KCAL went live.
+- Reverted Alucard Hotplug to its original settings, they are far more stable. Also reverted default governor to ondemand.
+- Thanks to those who provided logs, as I have pinpointed and eradicated the random reboot. It was due to a qualcomm modem patch that was resulting in a kernel panic. Problem is solved.
+- Modem sleeping issue is closer to being fixed, but involves me having to build a custom frankenstein of a solution for suspend which will take some time. It's on my list.
+- Qtaguid has been fixed. It was denying network-related userspace processes of the permissions they needed to function properly. It was a security patch, which I try to keep up with because security is important. That said, functionality is more important and with custom kernels something has to give.
+- Reduced execve restrictions to avoid init failures on ported roms.
+- All battery and charging code is up to scratch now.
+- More scheduling, cpu and kgsl fixes so that all governors (including the ones with graphics boost hooks, elementalx and electroactive) work properly once more.
+- Sound: Re-doubled the slimbus overclock value, and sound is much cripser. THIS will be the default from here on in.
+- timer function improvements
+- cleaned up some display code, the display looks amazing again.
+- Selinux code has been combed for bugs. Despite it being permissive, it still takes up a significant amount of resources. So it' s still important to mitigate its impact on fs, memory, and cpu usage.
+- Sound Volume steps now have 0 delay when changing volume.
+- improved some of the log in the Synapse backend, so the app will be less buggy.
+- machinex is a good kernel again.
 
+UPDATES - MarkFive - SEPTEMBER 10, 2016
+MarkFive CHANGELOG:
+- returned the Saw-Regulator (responsible for regulation of like everything) to stock values, as the change that was made previously resulted in instability. That means no more stuttery boots.
+-speaking of stuttery boots, the system now boots using the "Performance" governor, and then midway (once initialization is mostly finished) switches to the default "Hellsactive." Hellsactive tunables have been tweaked for performance from the start as well.
+-Regardless, this is a significant update, and your first boot will take longer than usual. Subsystem code has been repaired and thus modem operation will much better.
+-The line directly above means MODEM issues are like 99.99% fixed.
+-Battery - I fixed some functions in the pm8921-charger driver that will improve battery efficiency and SoC recognition of battery-life remaining. As a result, for this update I would RESET FUEL GUAGE in Synapse' Battery section. You'll see a massive drop in initial battery life, but your battery stats will be much more accurate from here on in. Also, after resetting, I charged my phone for like 15 mins and (thanks to fast-charge) it went from 50% to like 90%. But now battery life is improved so it's a trade off I recommend accepting.
+-Speaking of Synapse...I literally changed the "max cpus online" and "max cpus online during suspsend" variable names in all of the Hotplug drivers that use those tunables. Now EVERY Hotplug with those tunables (listed in Synapse) can be operated from the same controls, eliminating clutter and making Synapse more simplistic/effective.
+-Other Synapse improvements, including the addition of a CPU Voltage section, GPU Voltage added to the GPU section, LIVE cpu-temperature (avg of cores for now) display in thermal, and some more I think but I forget.
+-Thermal! Brought back stock thermal settings so y'all can get off my back ;) . But the live temp display is at the top of the section to act as a warning, like the ones on cigarette packs. (in my country we have gross, graphic warnings of the worst kind on our cigarette packs)
+- CPU will stop panicking on governors with incompatible stats collection. (two lines of code to avoid a panic, like 5 words, ain't C an amazing language?)
+https://github.com/robcore/machinex/commit/fb7e4a9b8d12cc151bd709d0183ee6c35cabc248
+-dma mapping: if an error occurs on boot, it now flushes the allocated memory for the mapped area that failed, as opposed to keeping it stored in memory.
+-added the cm gamma control settings in Synapse. It was always in the kernel, just not Synapse. TBH I don't think it does anything anymore now that KCAL is live, so I'll probably replace it with a different colour mod that faux123 made. It hooks the same code so with KCAL it might actually do something interesting.
+- I SUPPORT NOTHING IF YOU FIDDLE WITH VOLTAGE!!!!! IT IS USED AT YOUR OWN RISK AND WILL PROBABLY TURN YOUR DEVICE INTO A NOTE 7!!!!
+that will scare them off, right?
 UPDATES - MarkFour - SEPTEMBER 10, 2016
 MarkFour CHANGELOG:
 -ACTUALLY removed zen decision for good

@@ -1,6 +1,15 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - MarkNine - SEPTEMBER 19, 2016
+MarkNine CHANGELOG:
+- Implemented CPU HARDLIMIT control. I put a little write up in the main post above. It's working flawlessly in Synapse. This means that, realistically, you could see some VERY LIGHT overclocking in the near/distant future. MAAAAAYBE.
+- Speaking of Synapse, I added Wireless Charge Amp Control in the Battery section. I just noticed it wasn't in there tonight. I don't know if anyone uses it for this device, but what hell, right?
+- Synapse: the "quick cache drop" button now drops caches the regular way, and samsung's reserved way as well, so it's that much more effective.
+- Added Cyanogen's mdp4 PCC colour control as well. Controls are in Synapse, and though it may seem like overkill on top of KCAL, this gives you fine-grained control over your screen display colour from values 1000-32768. Have fun ;)
+- Disabled HSIC's constant search for a suspend state it will never find, *hopefully* putting the modem related kernel panics (random reboots) to rest for good. Pun intended.
+- Cleaned up the mid and post-init scripts a fair deal. Boot time should be faster because there is less time wasted searching for devices and properties we don't [bleeping] have.
+- Personal Update: my swearing problem persists.
 
 UPDATES - MarkEight - SEPTEMBER 15, 2016
 MarkEight CHANGELOG:

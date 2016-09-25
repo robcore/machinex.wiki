@@ -1,6 +1,14 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - MarkTen - SEPTEMBER 22, 2016
+CHANGELOG:
+- OUT OF BETA!!! NOW IN RELEASE!!!
+- Fixed HSIC-related RR for good.
+- Removed IntelliMM as it causes extra cpu load even when disabled.
+- HSIC side-effect, battery life is AMAZING, just make sure to RESET FUELGUAGE.
+- New settings to play with in Synapse, including sleep states and time spent in each.
+- Figured out screen related stuff, see below. Enjoy.
 UPDATES - MarkNine - SEPTEMBER 19, 2016
 MarkNine CHANGELOG:
 - Implemented CPU HARDLIMIT control. I put a little write up in the main post above. It's working flawlessly in Synapse. This means that, realistically, you could see some VERY LIGHT overclocking in the near/distant future. MAAAAAYBE.

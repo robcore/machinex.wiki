@@ -1,6 +1,17 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - MarkEleven - SEPTEMBER 25, 2016
+CHANGELOG:
+- Bug fixes galore, including an issue that broke sleep counting.
+- Colour is vivid again.
+- Changed some default settings to help wake up when coming out of deep sleep.
+- Moved some sections around in Synapse, consolidated some, moved some functions to more appropriate sections, and removed some functions that shouldn't be randomly played with.
+- Some more intermediary updates from my travels down the 3.4-3.8-3.10 road.
+- You'll see a significant improvement in perforfance, but not so much battery life, I encourage you to use power-efficient workqueues in Synapse if power saving is a priority for you.
+- More probably but my brain is fried from working all last night.
+- "Fixed" network indicator arrows...though the mechanism is not battery-friendly (its the stock qtaguid driver, nothing i hacked in). So if you guys want to take a vote on whether you need it, we could easily free up resources without. Regardless, thanks for bringing it to my attention @Superperry96
+
 UPDATES - MarkTen - SEPTEMBER 22, 2016
 CHANGELOG:
 - OUT OF BETA!!! NOW IN RELEASE!!!

@@ -1,6 +1,19 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+
+UPDATES - MarkTwelve - SEPTEMBER 26, 2016
+CHANGELOG:
+- Major updates to cpu, scheduling, mmc (io), power, networking and timer backend.
+- Colour, sound (especially clarity), touch drivers all updated and made more efficient.
+- The phone now boots with all cores online, and then initializes the hotplug driver while booting.This way, all of the cores are initialized in the correct sequence
+- ADB is now insecure by default (like for real insecure, no need to patch it)
+- Removed Ondemandplus, it has buggy code in its task-priority function and, until I have a look at it to fix it up, it will remain out. Used to be one of my favourites, but it was designed for older cpu framework apis.
+- BIG ONE - I remembered to do this finally. I successfully updated the mdm/modem driver to send a reset to the modem processor whenever coming out of sleep or booting, so all modem issues should be gone.
+- Some more preparatory updates in the backend for conversion to device-tree-compat tree building, meaning even more features from newer kernel sources.
+- Battery charging fixes, battery life fixes, etc. Performance and battery are in your hands once again, kiddo.
+- Seriously just about everything is better. Try it out!
+
 UPDATES - MarkEleven - SEPTEMBER 25, 2016
 CHANGELOG:
 - Bug fixes galore, including an issue that broke sleep counting.

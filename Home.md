@@ -2,6 +2,20 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - MarkThirteen - SEPTEMBER 29, 2016
+CHANGELOG:
+- One single step OVERCLOCK frequency of 1998 mhz that I have been running for the last few days. It seems to be stable so I'm comfortable with its release. Hardlimit is set to 1890000 by default, so keep in mind that to overclock you have to first raise your hard limit, then your max scaling frequency on the previous screen.
+- Updated the mmc clocking during suspend and resume in order to bring it closer in line with the current clock-voting regulator framework. This *should* solve the issue where everything locks up once in a while after a long deep sleep. Let's see what happens.
+- One single step OVERCLOCK frequency of 1998 mhz that I have been running for the last few days. It seems to be stable so I'm comfortable with its release. Hardlimit is set to 1890000 by default, so keep in mind that to overclock you have to first raise your hard limit, then your max scaling frequency on the previous screen.
+- A couple of minor sound updates, mainly for bug killing but every little bit counts!
+- highmem flushing, which is great because stale memory gets flushed more often.
+- automatic memory compaction. It will run when you shut the screen off, and in intervals while the screen is on. (they say compression is faster than traditional swap, let's find out)
+- Better RCU locking protection around ipv6 (mis)usage.
+- mm: vmpressure: account allocstalls only on higher pressures. Added a minimum threshold for accounting vmpressure.
+- Overall it's running pretty stable. This is definitely an experimental build, but no pain no gain!
+- Slight Synapse tweaking, ramdisk cleaning, etc. Also I added a new 'extras' tab in Synapse that I will fill with useful little tweaks I come up with. So far there is a button to clear your youtube sdcard cache (SUPER helpful).
+- Enjoy :)
+
 UPDATES - MarkTwelve - SEPTEMBER 26, 2016
 CHANGELOG:
 - Major updates to cpu, scheduling, mmc (io), power, networking and timer backend.

@@ -1,6 +1,20 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - MarkFourteen - SEPTEMBER 30, 2016
+CHANGELOG:
+- Raised the GPU nominal frequency from 320 mhz to 325 mhz. Small increase, but the device spends so much time at that level it may as well be snappier.
+- Increased GPU thermal polling to 65000 ms from 60000, should help out performance.
+- Set the subsystem_restart level to 3 (restart_independant). APQ8064 code was coded as a legacy device that didn't let drivers soft-reset themselves, instead requiring the whole SoC to restart on routine error code. This should allow all of the drivers (most importantly modem) to restart whenever their is something wrong with their suspend mechanism. Longterm TODO is integrate wakeup sources and pm_notifiers into all of the drivers. Some I can simply patch, others will have to be manually coded by me.
+- Set tracing to be extra configurable for battery savings
+- Added an independant dmesg/kmesg sysfs toggle and a corresponding toggle in the logs and profiles section of Synapse. (just like android logger but actually for kernel level messaging, as opposed to what the descriptions said before)
+- Added a toggle in the CPU VOLTAGE settings which controls a stock feature (it's in the stock sources) allowing you to turn a qcom-designed CPU VOLTAGE BOOST on and off. Interestingly enough, for higher PVS valued devices, qcom enables this by default. For example I am at PVS level 3, and it is enabled by default on my phone. Turning this off can serve as a stand in for the manual undervolting in that section, and is far more stable of an undervolt than the pre-existing method.
+- more msm-sdcc suspend-resume updates
+- disabled asynchronous suspend by default, far more reliable
+- Removed PMEM memory allocation, as it hasn't been used since like 2011 and is replaced by ion. So really it's just wasted memory. Only a little, but every bit counts.
+- This update may not be feature heavy, but it's definately functionality and bugfix heavy.
+- More ramdisk improvements.
+- Have fun
 
 UPDATES - MarkThirteen - SEPTEMBER 29, 2016
 CHANGELOG:

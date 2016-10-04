@@ -1,6 +1,19 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+
+UPDATES - MarkFifteen - October 1, 2016
+CHANGELOG:
+- MAJOR BUGFIX/STABILITY BUILD
+- Reverted the GPU nominal frequency back to 325 from 320 mhz. Too many media clocks rely on consistent GPU frequencies across the board.
+- Set the GPU init(boot) default frequency to 450mhz, makes for faster performance.
+- Further improved subsystem restart, powermanager, cpu suspend, etc.
+- Pretty sure I fixed the power suspend and state notifier hooks from throwing off the suspend/resume count. I moved the hooks to a later point in the panel turning on, and I wrote in a little conditional that only runs them if the device is in a resume state. Also, I changed them from core to late start drivers, so that should help them not having effect during the initial boot sequence.
+- Added an independant dmesg/kmesg sysfs toggle and a corresponding toggle in the logs and profiles section of Synapse. (just like android logger but actually for kernel level messaging, as opposed to what the descriptions said before)
+- Caught up to some missing prerequisite patches from my kthread upgrades, helping stability.
+- BAM Dmux reset functionality, so far helping with subsystem restarts.
+- TONS of under the hood fixup. It's stable for me so far.
+
 UPDATES - MarkFourteen - SEPTEMBER 30, 2016
 CHANGELOG:
 - Raised the GPU nominal frequency from 320 mhz to 325 mhz. Small increase, but the device spends so much time at that level it may as well be snappier.

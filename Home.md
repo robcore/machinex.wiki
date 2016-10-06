@@ -1,6 +1,17 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - MarkSixteen - October 3, 2016
+CHANGELOG:
+- This build was the result of a witchhunt for an hsic runtime power management problem causing rr's.
+- Added a toggle in Synapse for the GPU's "powernap" function. The powernap allows the gpu to "rest" between frames as opposed to running all the time. Turning it off could improve performance at the risk of stability and battery life.
+- Updated Ramdisk binaries and whatnot to the latest PI1 build (I also put in a request with sammy for the updated source. so far ive have positive experiences with their development team releasing the code).
+- Modem issues are pretty-well fixed. I don't even have the little symbol for radio-disconnected after turning off airplane mode anymore.
+- Further improved subsystem restart, powermanager, some under the hood stuff.
+- Poured through the code and changed anything by hand that was out of wack, including some previous "hacks" I tried out in the past that turned out to be failures.
+- Hsic pm runtime issues are %80 fixed, but working better than MarkFifteen's. Also reverted the modem voltages, etc to stock.
+- Bluetooth updates that I am unable to test at the moment because I really don't have any useful bluetooth devices around. I'll try to hunt some things down but in the meantime I'll need y'all to be my testers and report stuff to me. In the case of BLUETOOTH errors, I definitely need the log trifecta, dmesg, last kmesg (the one immediately after a random reboot, but hopefully there aren't any *fingers crossed*) AND logcat.
+- More probably. This is definately a maintenance/stability release. Enjoy!
 
 UPDATES - MarkFifteen - October 1, 2016
 CHANGELOG:

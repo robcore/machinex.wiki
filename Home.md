@@ -1,6 +1,26 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+
+UPDATES - MarkEighteen - October 7, 2016
+CHANGELOG:
+- Featurewise, this is exactly like the previous version.
+- Stability-wise, I went the extra step and PERFECTED the stability issues from the past, so now not only is this stable, but you have never seen your phone operate as quickly.
+- Ramdisk Streamlining, tried to shave a few seconds off of boot thanks to the bs workaround i had to make for the custom power drivers.
+- Made sure that data/.machinex gets made (though it's always worked for me...shrug)
+- Oh yeah, sound quality is better. I was getting sick of the distortion. More sound experiments to come in the future.
+
+UPDATES - MarkSeventeen - October 5, 2016
+CHANGELOG:
+- FIXED HSIC PMRUNTIME SUSPEND FAILURE!
+- Also radio is FAR MORE reliable.
+- Added a "Power" section in Synapse, so you can toggle "asynchronous power management," which essentially is a way to allow things to go to sleep or wake up without confirmation. It is useful for certain things and not so much for others. Have a look in Synapse for a brief outline of the pros and cons I've noticed thus far.
+- Updated State Notifier driver, has an enable/disable toggle and is way more efficient (multicore, Neobuddy89 is a genius). I only added one little condition in the driver so that both resume and suspend functions are controlled by the on/off toggle. Remind me to push that to Neobuddy.
+- Speaking of which, I set powerSuspend and State Notifier as disabled on boot, and then I switch them on after the initial screen setup takes place. This way, we don't have the resource counter issue of everything dependant on those two drivers being called to resume when the system is actually booting, not coming out of sleep. There are settings for the two drivers in Synapse. DO NOT CHANGE THEM if you want your device to operate properly. Pretty much all of the hotplugs, cpugovs, and various other drivers depend on one or the other.
+- Really it's a small release that packs a big punch. Next version is where I'm gonna start working on some fun features that I had to shelve while getting this pm runtime issue sorted out for the hsic driver.
+- Figured out what the boosted voltage is for the Krait acpuclock boost toggle in Synapse (apparently taking a minute to read the code helps). For PVS versions 2 and up, our device ships with an overvolt of 25000 uV for the CPU. Meaning, disabling that as opposed to undervolting with drop you down two "levels" of voltage reduction in Synapse. The two settings aren't in any way linked (although I should work on that eh?), so the "boost" setting won't visually impact the manual voltage settings, and vice versa. However, know that this is happening in the system, and please account for it when calculating your voltage levels until I come up with a notifier between the two functions.
+- Should be good to go, folks!
+
 UPDATES - MarkSixteen - October 3, 2016
 CHANGELOG:
 - This build was the result of a witchhunt for an hsic runtime power management problem causing rr's.

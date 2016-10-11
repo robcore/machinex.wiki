@@ -2,6 +2,17 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark20 - October 8, 2016
+CHANGELOG:
+- Replaced a great deal more of the buggy 'while each thread' methods with 'for each thread.' This has resulted in a considerable speedup.
+- Worked on hsic some more (it's never ending, it seems), including returning subsystem restart, mdm (modem), and smd (shared memory) to further work on some stability improvements. I'm doing a s*** ton of research on the subject and promise to have a 100 % consistent fix for any of the issues arising from the oops/kernel-panics coming from a page-address error in the msm_hsic_pm_suspend sequence. My goal is to have it by MarkTwenty
+- Poweroff charging...well I fixed poweroff charging, it wasn't working very quickly due to a)a battery extending experiment in the kernel code and b) a ramdisk change to test the aforementioned experiment. Neither worked, reverted back to stock behaviour.
+- EXPERIMENT - removed the setup for knox in the ramdisk. We will see if any issues arise from it.
+- fixed up a bunch of debug code, as well as a lot of mismatched type warnings (int's that were supposed to be returning void)
+- q6: adjusted playback speed buffer to be a mathematical multiple of the playback rates, sound continues to improve.
+- I promise to bring more cool stuff soon, as it stands I'm a man obsessed with the hsic runtime issue.
+- NOTE: on first boot you'll probably get one involuntary reboot due to some major ramdisk/battery configuration changes. It's normal.
+
 UPDATES - MarkEighteen - October 7, 2016
 CHANGELOG:
 - Featurewise, this is exactly like the previous version.

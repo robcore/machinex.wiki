@@ -2,7 +2,37 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
-UPDATES - Mark20 - October 8, 2016
+UPDATES - Mark20 - October 11, 2016
+CHANGELOG:
+- I couldn't find any patches that addressed the hsic_pm_runtime_suspend dereference, so I wrote the code myself.
+[CODE]
+@@ -2016,9 +2019,14 @@ static int msm_hsic_runtime_resume(struct device *dev)
+ #ifdef CONFIG_PM
+ static const struct dev_pm_ops msm_hsic_dev_pm_ops = {
+     SET_SYSTEM_SLEEP_PM_OPS(msm_hsic_pm_suspend, msm_hsic_pm_resume)
+-    .suspend_noirq = msm_hsic_pm_suspend_noirq,
++    .suspend_noirq = msm_hsic_pm_suspend_noirq, \
++    .suspend = msm_hsic_pm_suspend, \
++    .resume = msm_hsic_pm_resume,
+     SET_RUNTIME_PM_OPS(msm_hsic_runtime_suspend, msm_hsic_runtime_resume,
+                 msm_hsic_runtime_idle)
++    .runtime_suspend = msm_hsic_runtime_suspend, \
++    .runtime_resume = msm_hsic_runtime_resume, \
++    .runtime_idle = msm_hsic_runtime_idle,
+ };
+ #endif
+[/CODE]- Updated some power stuff too, guess the wakeup_reason code was causing some kernel panics (rr's) for Dorimanx too, so I took his code's advice and reverted it to the older school style and now it doesn't bother us.
+- Got rid of the PMEM allocation wherever I could, as it does nothing, which has resulted in a pretty sweet performance boost (pretty darn snappy I'd say).
+- Removed RTB cpu tracing code. That combined with adding in fancy timer stuff has started causing warnings in my hellsactive gov logs but I don't care because a) it doesn't panic, b) I can just fix it next release and franky I'm exhausted, but most importantly c) I WROTE THE FREAKING CODE TO FIX OUR MAIN SOURCE OF RR!!!!! I don't even get warning messages or anything about the bloody driver in the logs anymore!!!!!!!!!!!!!!!!!!
+LIKE A GLOVE!!!!!!!!!!!!!!!!!!!!!!!!!!!
+- So yeah...didn't get around to adding stuff that I wanted to...again...HOWEVER, my next goal is neobuddy's all-in-one hotplugging driver called State_Helper. It builds off of his state_notifier driver that is so helpful for suspend and resume functions, that I'm interested in checking it out. Apparently it's pretty all-encompassing.
+- I raised the physical drive strength of the vibration driver, did some generic bug fixing and threw in some audio patches to continue my goal of perfect sound.
+- Stole some code from Cyanogen for restart, subsystem and modem, and you'll see the difference.
+- Changed the versioning scheme to actual numbers instead of written ones going forward. It's just easier for organization purposes, and I was dreading having to write everything out for the 20's...
+- Just enjoy this one guys, I'll add new fancy stuff next round now that I can finally breathe with the hsic thing taken care of (knock on wood...but still, I DID IT!!!!)
+- .... !!!!!!!!!!!!!!!!!!!!!!!!!!
+
+UPDATES - MarkNineteen - October 8, 2016
 CHANGELOG:
 - Replaced a great deal more of the buggy 'while each thread' methods with 'for each thread.' This has resulted in a considerable speedup.
 - Worked on hsic some more (it's never ending, it seems), including returning subsystem restart, mdm (modem), and smd (shared memory) to further work on some stability improvements. I'm doing a s*** ton of research on the subject and promise to have a 100 % consistent fix for any of the issues arising from the oops/kernel-panics coming from a page-address error in the msm_hsic_pm_suspend sequence. My goal is to have it by MarkTwenty

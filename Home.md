@@ -1,6 +1,22 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - Mark24 - October 22, 2016
+CHANGELOG:
+- This is the same as the previous version, but with hotfixes for video and camera issues that have been reported.
+- Synapse -> changed KCAL back to requiring the screen being turned off and on again. The driver code is buggy so using the method I was would increase an unchecked counter to overflow. Until I fix the driver, all you have to do after setting the values is turn the screen off and on.
+
+UPDATES - Mark23 - October 21, 2016
+CHANGELOG:
+- MASSIVE UPDATE
+- No new fancy features yet, but I FINALLY fixed the RR (kernel panic) that came with hsic. Turns out it was in the power management core, and 3 lines of code fixed the whole bloody thing. No more "hsic failed to suspend" panics in the logs. No more instability there.
+- Graphics Update - Made 1080p way smoother, and I'm guessing this, combined with the memory management and scheduling updates will have fixed gaming for the most part. If not, we will figure it out soon as I'm overhauling the scheduling core.
+- Some touch/input updates that make the screen super responsive.
+- A little more refactoring in the ramdisk to make it faster and less cluttered.
+- KCAL in Synapse now updates the screen immediately, you no longer have to turn the screen on and off to apply it.
+- Using High Res timers for audio makes it super smooth and nice.
+- That's pretty much it. This has all the features from before but should be a step closer to fixing any and all video problems that people have had.
+- Next release might take a while as I have a lot of bring up to do in order to add some cool surprise features I've been planning.
 
 UPDATES - Mark22 - October 19, 2016
 CHANGELOG:

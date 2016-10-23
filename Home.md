@@ -1,6 +1,14 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+
+UPDATES - Mark25 - October 23, 2016
+CHANGELOG:
+- VIDEO RECORDING IS FIXED!!!!
+- I don't do any video calling, etc, but try it out, let me know, and send me logs related to internet calling please.
+- Added a separate button in Synapse to allow you to apply the colour changes if you'd like. Be warned though, it's been well established over the years that this method is far from stable in the driver code.
+- A little touch up work here, there and everywhere.
+
 UPDATES - Mark24 - October 22, 2016
 CHANGELOG:
 - This is the same as the previous version, but with hotfixes for video and camera issues that have been reported.

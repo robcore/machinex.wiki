@@ -2,6 +2,12 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark26 - October 23, 2016
+CHANGELOG:
+- Added back "uaccess with memcpy" and it seems to make the modem more stable.
+- Got rid of useless power efficient workqueues because they are buggy and frustrating.
+- This seems to run much better than the previous version. Camera still works ;)
+
 UPDATES - Mark25 - October 23, 2016
 CHANGELOG:
 - VIDEO RECORDING IS FIXED!!!!

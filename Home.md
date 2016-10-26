@@ -2,6 +2,15 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark27 - October 25, 2016
+CHANGELOG:
+- Further updates to the camera, it is now much more responsive and stable.
+- Further updates to ion/iommu frameworks. You will notice, again, a userspace experience that is much more responsive and stable.
+- Haptic feedback is sharper and more pronounced for some reason
+- Built wcd9304 (sitar) drivers back in, I bet you dropping those was part of the reason for audio issues during network calling. Again, please give me LOGS if you have video calling issues. B*tching without logs is pointless and just makes you a jerk.
+- Set the initial CPU BOOST value to 1134000 and Wakeup Boost to ON. The device runs better this way I've found (you can adjust the settings in Synapse). Actually a note on that, if you disable the input boost (by sliding the frequency slider to the far left), make sure you disable the wakeup and hotplug boosts as well! Otherwise they will still try to boost but at a 0Mhz level and your system will freeze. You've been warned.
+- Everything is smoother and better. Enjoy.
+
 UPDATES - Mark26 - October 23, 2016
 CHANGELOG:
 - Added back "uaccess with memcpy" and it seems to make the modem more stable.

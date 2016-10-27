@@ -2,6 +2,14 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark28 - October 26, 2016
+CHANGELOG:
+- More memory management updates.
+- Sound and video tuning, I'm hoping this fixes those voip crashes but I don't use voip so I need your logs peoples!
+- Very early adjustments to the ramdisk to allow for the Dual Boot Patcher to do its thing. Please test this for me @Andycar and anyone else who uses the Dual Boot Patcher.
+- went bug hunting and fixing for some of the bugs in logs I've received in the last few days. I think I got em.
+- Maybe more??
+
 UPDATES - Mark27 - October 25, 2016
 CHANGELOG:
 - Further updates to the camera, it is now much more responsive and stable.

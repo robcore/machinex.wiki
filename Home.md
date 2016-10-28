@@ -2,6 +2,14 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark29 - October 27, 2016
+CHANGELOG:
+- Fixed radio again (it was just a test patch gone horribly, horribly wrong).
+- Further Ramdisk adjustments that *should* fix Synapse Compatibility with the Dual Boot Patcher, yours to test @Andycar
+- Revamped the LED control driver, reverted our Ktoonsez implementation in lieu of Lord Boeffla/Yank555's (except kept Ktoonsez's really neat pre-boot pattern). Ktoonsez's is great, but the new implentation has some new features I really wanted: Toggle between blinking and fading behaviour, Speed, Brightness (Intensity), and slope adjustment. All of the settings are configurable in Synapse.
+- More general optimization, also disabled any knox apps that might be lingering on people's devices during startup.
+- Probably more. Dunno, feels smooth.
+
 UPDATES - Mark28 - October 26, 2016
 CHANGELOG:
 - More memory management updates.

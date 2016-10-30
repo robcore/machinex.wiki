@@ -2,6 +2,14 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark30 - October 28, 2016
+CHANGELOG:
+- Further stability enhancements to modem/radio. Please test this out and provide logs if you experience any drops!
+- Ramdisk issues *should* be resolved again. In fixing dual boot configurations, it looks like normal boot users were having issues. I *think* I've made it universal enough to serve both use cases.
+- LED slope control added to Synapse
+- Sound updates to bring back some of that sweet sweet quality sound. Also I think I fixed the issue of sound artifacts when in vibrate or silent mode. THAT SAID, I MAY have broken VOIP, so PLEASE TEST and get back to me if I did.
+- Added another step of OC, 2106mHz.
+
 UPDATES - Mark29 - October 27, 2016
 CHANGELOG:
 - Fixed radio again (it was just a test patch gone horribly, horribly wrong).

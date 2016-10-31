@@ -2,6 +2,16 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark31 - October 30, 2016
+CHANGELOG:
+- Updated to 3.4.113! >> This includes the security patch for the "Dirty COW" vulnerability.
+- Fixed the sound artifacts a couple of users were having...according to them at least!
+- LED - Realtime Colour Control in Synapse -> LEDS
+- Extras - Torch button in Synapse -> Extras
+- Added some updates from my Note 3 kernel, addressing scheduling-while-atomic bugs (a cause of occasional rr's) and other sammy stability patches.
+- Slim80's Kernel Cleaning Script NO LONGER REQUIRED as I have built a cleaning solution directly into Machinex's installer.
+- Enjoy!
+
 UPDATES - Mark30 - October 28, 2016
 CHANGELOG:
 - Further stability enhancements to modem/radio. Please test this out and provide logs if you experience any drops!

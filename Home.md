@@ -1,6 +1,21 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - Mark33 - October 31, 2016
+CHANGELOG:
+- Bug Fixes that I found while combing over stuff. This fixes radio (again) for the short term. If you have any radio drops, let me know and I'll release a quick "Next" version.
+- Working well.
+
+UPDATES - Mark32 - October 31, 2016
+CHANGELOG:
+- Fixed the cause of my own random reboot, which turned out to be the log toggles in Synapse. They are now both removed as, upon research, I found out that they are a well known cause of instability.
+- Integrated some stability fixes from an older branch of mine that were removed while bugfixing, and never returned until now. (radio is dead stable, knock on wood).
+- Improved memory management, including some cma (contigious memory allocation) fixes.
+- Adjusted certain elements of the 3.4.113 to our upstreamed sections for better compatibility.
+- Did some manual colour adjustments, and the screen looks AMAZING.
+- Introduced individual Hardlimits for all three LED colours in Synapse.
+- Remove unneccesary power options in Synapse, and moved the PM ASYNC toggle to the Extras Section.
+- Some ramdisk adjustments, just further trimming and optimizing.
 
 UPDATES - Mark31 - October 30, 2016
 CHANGELOG:

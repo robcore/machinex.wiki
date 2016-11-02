@@ -2,6 +2,19 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark36 - November 2, 2016
+CHANGELOG:
+- Fixed the voltage range for devices with PVS values that the previous range didn't cover. My bad!!!!
+- Device is hotter now...I might just get rid of overclock freqs altogether. We will see.
+- Fixed a suspend/resume bug in sdcc that was causing the "bunch of apps force closing" issue once in a while (it might come back and need more work, but the patch says it fixes it)
+
+UPDATES - Mark35 - November 1, 2016
+CHANGELOG:
+- Reverted ALL hotplugs back to using a minimum of 1 cpu by default, as the minimum of 2 drastically decreases the amount of time spent in powercollapse for most of the hotplug drivers and I just won't have it. It can always be changed to whatever you want in Synapse.
+- Fixed a "bug" in Synapse...sort of. See, *almost* every pvs/speed-binning variant for our devices uses the krait 25000 uV boost by default, but the very lowest one does not. Therefore, the Synapse "default" setting would have been incorrectly setting the value to "Y" (yes) for a value that isn't universally valid. I wrote a quick script that reads the default from the sysfs interface so that potential issue is solved. It's part of my quest to find why the recent versions of this kernel don't work for 3 of my users so far.
+- MASSIVE MASSIVE MASSIVE UPDATE of the slub/slab/slob section, which I have been neglecting for too long but have finally updated to match the rest of the memory updates, and HOLY SH*T is the battery life/performance/stability improved!!!!!!! LIKE HOLY CRAP DOWNLOAD THIS KERNEL!!!!!!!!!! Seriously, I've been putting it off for ages because it involved a lot of manual bringup work, but IT IS FINISHED AND AMAZING!!!! MEMORY ALLOCATION IS 10000% more efficient!!!
+- Little bit of ramdisk updating/optimizing/the usual.
+
 UPDATES - Mark34 - October 31, 2016
 CHANGELOG:
 - More bug fixing, I've been pouring over my source and identifying issues like doubled code/patches, etc.

@@ -1,6 +1,23 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+
+UPDATES - Mark34 - October 31, 2016
+CHANGELOG:
+- More bug fixing, I've been pouring over my source and identifying issues like doubled code/patches, etc.
+- I think the radio is now 100 percent stable (again knock on wood, but this configuration seems very happy).
+- I'm using a different compiler that seems to be working quite well. It is the same version, GCC 5.3 with hardfloat, but seems a lot more stable. Heck, could be placebo, but I calls em like I sees em.
+- Changed default hotplug back to IntelliPlug, and the default min_cpus_online to 2. So far, battery life and performance seem to have a way better balance with this configuration so I'm confident with making it stock. In future updates, I may make interactive or stockdemand the default governor. We will see.
+- Raised default touchboost frequency to 1242 MHz, though keep in mind individual governors and hotplugs can override this value and usually do.
+- Disabled 'PM_SYNC_BEFORE_SUSPEND' by default just to test it out. We will see how that one goes. So far it's lookin good.
+- Got rid of adaptive vmpressure, because stock (still upstreamed like crazy) seems to be more consistent.
+- moved faux's voltage message to a much saner place, it will now alert ONLY on voltage change, not at device init.
+- Did some more work on my startup scripts and they are doing way better. One important change is the initial creation of all of the necessary folders on boot, so you don't have to clear Synapse Data or reboot to get profiles and backups working at first boot.
+- fixed the MPM driver by adding IRQF_NO_SUSPEND to its interrupt, as it is responsible for kicking cpu0 (our primary cpu) out of suspend and it's working a LOT better.
+- Moved Panel Hooks for Powersuspend and State Notifier to a better location in the screen-on process. (like a split second earlier, but that counts big time when dealing in nanoseconds)
+- Discarded some BS "inlines" in the kgsl driver that are treated improperly by GCC 5.0 and up, video playback seems smoother than ever (and yes, I am able to watch stuff in 1080 no problemo).
+- Overall, a MUCH smoother experience. The boot-time leds are tuned to an appropriately festive colour combo ;) Happy Halloween!
+
 UPDATES - Mark33 - October 31, 2016
 CHANGELOG:
 - Bug Fixes that I found while combing over stuff. This fixes radio (again) for the short term. If you have any radio drops, let me know and I'll release a quick "Next" version.

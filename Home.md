@@ -2,6 +2,10 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark38 - November 2, 2016
+CHANGELOG:
+- Hotfix for WIFI related kernel panic on reboot -> this is a bandaid solution, as I've simply disabled asynchronous power management by default, made a couple other reboot fixes and switched to a more reliable toolchain. Also a couple other stability patches and ramdisk improvements. Beyond that, it's pretty much the same kernel. More work to come in the next few days but a family emergency has come up so I appreciate your understanding if I'm less involved than usual.
+
 UPDATES - Mark37 - November 2, 2016
 CHANGELOG:
 - REMOVED Overclock, it's not really necessary and was preventing devices with the lowest PVS value from using the kernel.

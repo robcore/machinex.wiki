@@ -2,6 +2,15 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark37 - November 2, 2016
+CHANGELOG:
+- REMOVED Overclock, it's not really necessary and was preventing devices with the lowest PVS value from using the kernel.
+- To answer your question, NO i'm NOT bringing Overclock back. If you want it, fork my repo on github and add it back yourself. Better yet, fork a better organized repo with less experimental code :P
+- FIXED - installer not removing STweaks, tested and working. FIXED MACHINEX FOR ALL DEVICES NOW!!!!!!!111!!!1!11!!11one1!!!!
+- Reverted powersuspend back to 1.6, 1.7 doesn't play nice with our SoC.
+- Fixed sound pops/crackling noises on boot. Beyond that, see the fix for it below.
+- Welcome to Mark37, EVERYONE!!!!!!!!!! WHOOOOOOOOOOO!
+
 UPDATES - Mark36 - November 2, 2016
 CHANGELOG:
 - Fixed the voltage range for devices with PVS values that the previous range didn't cover. My bad!!!!

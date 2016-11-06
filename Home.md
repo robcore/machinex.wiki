@@ -2,6 +2,11 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark39 - November 3, 2016
+CHANGELOG:
+- I can't sleep, so I tinker. Seriously, though I'm not Tony Stark, his lines often resonate with me.
+- MASSIVE update to the driver core code, including fixes for mmc, pm runtime, pm qos, and driver entry/exit/handling code. This bad boy fixes a lot of issues we have seen, though it remains to be seen what it might have broken. ;)
+
 UPDATES - Mark38 - November 2, 2016
 CHANGELOG:
 - Hotfix for WIFI related kernel panic on reboot -> this is a bandaid solution, as I've simply disabled asynchronous power management by default, made a couple other reboot fixes and switched to a more reliable toolchain. Also a couple other stability patches and ramdisk improvements. Beyond that, it's pretty much the same kernel. More work to come in the next few days but a family emergency has come up so I appreciate your understanding if I'm less involved than usual.

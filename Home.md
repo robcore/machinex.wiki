@@ -2,6 +2,31 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark41 - November 6, 2016
+CHANGELOG:
+- Actually Fixed Suspend, as well as any reboot issues that were taking place.
+- Boot Scripts now have a 3 option conditional that should fix sounds issues for most usecases. One is for my personal preference, one is for normal stock users, and one is for those with VIPER installed.
+- Boot Scripts now detect potential init.d scripts that might interfere with proper booting, and save them in a backup in /sdcard/machinex/initbackups. I have UPDATED the UNINSTALLER so that those scripts are restored if you are flashing a different kernel. You're welcome ;)
+
+UPDATES - Mark40v2 - November 6, 2016
+CHANGELOG:
+- Hotfix for a scheduling patch that was preventing the phone from deep sleeping, and some safeguards in synapse as well (re-added async pm option in case it helps, and added an option for Intelliplug Suspend.).
+
+UPDATES - Mark40 - November 6, 2016
+CHANGELOG:
+- F2FS support. Backported in from 3.14. I don't have much experience with the filesystem, and as such can't really offer any real support. To be honest, reports have shown very little to gain from it after Android moved to the ART Runtime, but it's there if you know what to do with it and want to prove me wrong! If anyone wants to unpack/repack my ramdisk in order to add proper support, I can easily offer my services there. :)
+- This really doesn't mean too much, but I started using a hack that's not really a hack in order to prevent the little warning that "this kernel is not seandroid enforcing" on the splash screen. I always thought it was some big secret figured out by reverse engineering, but it turns out it's in the stock kernel build script for the 8794pro and it works on our device too. It makes me wonder what else we could change regarding the bootloader by writing something other than just
+echo -n "SEANDROIDENFORCE" >> $(pwd)/machinex-new/boot.img; (that's literally all it is).
+- Found a better place for PowerSuspend's Panel Hooks, as it's part of the core code and thus everything userspace is routed through it. That said, I think I have an even better location in mind. So we will see about that.
+- Powersuspend..again: It is updated to 1.7.1 from 1.6. It only changes state when a state is requested, so that allows the panel hook to be on by default without fear of "init" being treated as a "wakeup," and there is a handly little log message that proves it (fist pump). I tried out the autosleep and hybrid hooks again, but I would have to overhaul the workqueue structure of the driver in order to make it viable. From what I can see, it's not necessary, so I made some slight improvements to the workqueue allocation, leaving it bounded to the primary core, helping ward of atomicity errors in scheduling. Lastly, I changed the userspace controls to read only. You cannot change PowerSuspend from within Android, no matter how hard you try. This is for the best, as none of the other methods are fully functional or as perfect as the panel hook.
+- Modem hacking. As we all know, the modem seems to be the foremost peripheral on this "legacy" hardware to complain when anything in the kernel core is updated past linux 3.4. That said, I have been working tirelessly (that's a lie, I'm very tired) to improve it's consistency, and have been working on my own custom implementation of a poor-man's "subsystem restart," which newer devices (or just better ones from the same year) have no problem with. Basically we have a modem that will not give up if there is even a thought of it shutting off involuntarily. The code is a WIP but it is much stronger than even that of the previous release (which had some of my initial hacking but not nearly as comprehensive as this release's).
+- SDCC FRANKENDRIVER. So the FC's after sleeping for a while all had one driver that kept hogging the logs when it happened (i used adb to pull it when everything was crashing). Some flags in the sdcc driver were preventing the suspend code from suspending, and the conditions to resume from suspend weren't working because they relied on the device having been in suspend, so the device would just loop forever. This would allocate a ton of system memory and eventually cause the entire system to just start force closing like it was going out of style. I hacked together new and old code (necessary for our Frankenstein of a device), and have come up with a solution that allows the host core to sleep. FINALLY. And I reimplemented samsung's secure discard because we aren't using crc control by default, and I'd like to preserve your MMC hardware even though I've royally beaten the crap out of mine. Anyway, the issue shouldn't happen anymore. If something similiar does, odds are it was an issue that wasn't being reported because this sdcc crap was masking it. So you know...one bug at a time, that's the kernel hacker's mantra.
+- I removed the "Highmem" flags from binder, because using the normal zone seems to keep everything much more balanced. That said, you can tell that the on screen experience is like a split second less smooth , yet at the same time way faster? It's hard to explain. So if the experience seems *slightly choppier than usual, trust me I know about it and will work on a fix once I get some sleep. I've been up for 20 hours and I'm not a young man anymore, so I'll probably sleep for a day.
+- My usual small but significant updating of everything I can get my hands on to continue making this a full project instead of a garbage pile of hacks.
+- Overall, from my 5 minutes of having used it, this release seems to be much more stable than the previous few.
+- Tried a new method of enabling stock settings for sound and then disabling faux sound by default. Let me know how it works out for you people with sounds mods who i SHOULDN'T BE CATERING TO BUT YOU'RE LUCKY I LOVE YOU.
+- Oh yeah, if it seems to hang at the android is upgrading screen just toggle your power button or something a little. I dunno I'll work on that too.
+
 UPDATES - Mark39 - November 3, 2016
 CHANGELOG:
 - I can't sleep, so I tinker. Seriously, though I'm not Tony Stark, his lines often resonate with me.

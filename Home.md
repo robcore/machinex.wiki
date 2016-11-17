@@ -2,6 +2,18 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark42 - November 12, 2016
+CHANGELOG:
+- Went through the code with a fine-toothed comb and nipped any bugs I could find. Also ensured that the scheduling/workqueue/and file-descriptor code are all in sync.
+- Sound driver is completely fixed. We are talking no more of those sound artifacts that were heard on camera snapshots, etc.
+- I upgraded the sound control engine (fauxsound) in a major way. Cleaned up the signedness of the master switch, as well as the internal locking mechanisms. This has resulted in values that are set to 0 by default, directly in the driver!!! No more boot scripts necessary!
+- FULLY INTEGRATED BUSYBOX thanks to osm0sis and his genius skills. Version is 1.25.1. This is installed automatically when the zip is flashed and takes care of itself. The only thing that needs to be taken into consideration is roms that restore their own busybox. In that case, you will probably still have to use busybox on rails or replace the rom's busybox with the one in my installer.
+- LMK code ported in from my Note3 kernel sources, working great now that I have adjusted the minfree levels to reflect the new mechanisms for determining when to kill apps.
+- Added LMK preset profiles to Synapse in the memory tab, and fine-tuned Torch Brightness control in the extras tab.
+- Worked on my custom solution for modem some more and it is working very well! (so far)
+- Fixed any potential wifi issues by reverting some of the changes from the sammy update.
+- many other little performance/stability enhancements.
+
 UPDATES - Mark41 - November 6, 2016
 CHANGELOG:
 - Actually Fixed Suspend, as well as any reboot issues that were taking place.

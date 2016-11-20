@@ -1,6 +1,14 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+UPDATES - Mark43 - November 16, 2016
+CHANGELOG:
+- More reliable UCI service startup function at boot for Synapse. Although it was fine before, it is now rock solid.
+- removed some tracing functions causing unneccessary overhead in sections which no longer require debugging.
+- updated cpidle driver, and overhauled cpuidle functionality in the qualcomm power management driver, resulting in much more effective cpu idling. The Live idle stats in Synapse now reflect the time each cpu spends offline, as opposed to the the C states which have poor tracking mechanisms for our device.
+- squashed a lot of bugs of bugs and panic-causing code thanks to the combined effort of my testing team. You guys are the best :)
+- Fixed remaining missing powersuspend hooks throughout the code. Due to my scripting replacing CONFIG_EARLYSUSPEND with CONFIG_POWERSUSPEND, unfortunately a handful of drivers were left with the macro CONFIG_HAS_POWERSUSPEND and thus were not including the powersuspend hooks. Now everything covered by earlysuspend in the past is being handled by powersuspend.
+- Stole some more code from my Note3 kernel. Nothing more to report as of now.
 
 UPDATES - Mark42 - November 12, 2016
 CHANGELOG:

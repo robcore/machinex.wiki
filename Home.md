@@ -1,6 +1,22 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
+
+UPDATES - Mark44 - November 20, 2016
+CHANGELOG:
+- A ton of backend updates to scheduling, memory, atomic activity, pagefaulting, etc. The rock-solid stability that I aim for is slowly coming into frame.
+- Fixed an RTC/timer race between wakeup and suspend that was causing us trouble, as well as more updated timer code including timer-skew functionality.
+- A LOT of gpu/dma/kgsl bringup that has resulted in a much smoother UI (in my opinion), and faster/better video performance.
+- Backported the "Codel" net scheduling algorithm from linux 3.8. Net seems to be fast and reliable, I have no complaints.
+- Memory allocation optimizations.
+- Backported in the "new" (for our device anyway) pwm framework api that will allow us to slowly update our drivers to run off of one pwm subsystem instead of having them implemented individually. This will mean less system resource allocation and less work for our processor. Future updates to this will come over time.
+- A great deal of filesystem and vfs updates, which will help us in the long run when it comes to io performance, as well as stability.
+- A few scheduler patches that fix a LOT of issues.
+- This may mean very little to the average user, but I FINALLY imported a fully functioning wakeup reason sysfs interface (hasn't been working till now) that can be found at /sys/kernel/wakeup_reasons/last_resume_reason. It is a place to keep track of the irq's that wake the system up (pretty much power or home button) instead of constant logspam.
+- removed Wireless Charging Toggle from Synapse, as I'm pretty sure that disabling it hurts more than it helps.
+- Added a MODEM/RADIO section in Synapse that is OFF LIMITS unless you are having issues. If you are one of the unlucky folks having radio drops/mobile network stability issues, please read the information in the section carefully and mix-n-match your settings until you find a workable solution. No guarantees, but it is the best I can do at the moment until I find a stable fix for the rmnet usb driver in the background that is causing us grief.
+- Generally I would suggest that this is a pretty darn smooth feeling update, and am personally happy with it.
+
 UPDATES - Mark43 - November 16, 2016
 CHANGELOG:
 - More reliable UCI service startup function at boot for Synapse. Although it was fine before, it is now rock solid.

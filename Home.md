@@ -2,6 +2,17 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark45 - November 21, 2016
+CHANGELOG:
+- Updated remaining drivers to support cpuidleV2 (half of my code was already there, but due to a mixup the other half was missing the update)
+- REVERTED an RCU patch that was causing headaches and scheduling errors, turns out in my upstreaming process there will be lots of good and bad patches along the way. *shrug*
+- HACKED the crap out of the modem Subsystem Restart driver, so it no longer rejects the process without a restart reason.
+- HACKED the crap out of Electroactive and Elementalx, so they should no longer cause a panic on suspend. However, this is a bandaid solution that will eventually be unneccessary after another 8000 patches to get our scheduling code up to scratch.
+- Brought back a fix for a GPU memory leak that I had reverted last release. Not sure why I did, but I suppose I was testing something out. Either way, no more ridiculous memory leak.
+- FIXED BUSYBOX INSTALL. It works fine now, though you can always just install busybox on rails if you have issues.
+- A few more RCU/MEMORY updates
+- This bad boy feels stable. Though, admittedly, I have only tested it for a couple hours. Enjoy!
+
 UPDATES - Mark44 - November 20, 2016
 CHANGELOG:
 - A ton of backend updates to scheduling, memory, atomic activity, pagefaulting, etc. The rock-solid stability that I aim for is slowly coming into frame.

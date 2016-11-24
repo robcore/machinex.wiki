@@ -2,6 +2,17 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark46 - November 22, 2016
+CHANGELOG:
+- URGENT - Fixed MAJOR flaw in my busybox installation. I have checked and double checked and all is set up properly now.
+- UPDATE - Enabled MSM IPC Router, allowing the APPS and MODEM processors to communicate directly, bypassing Samsung's mechanism when necessary to pass messages regarding power/sleep/suspend and system state changes.
+- DISABLED unneccessary tracing functions by default in order to save TONS of CPU processing, Memory, and ultimately battery life.
+- FSTAB now mounts SYSTEM partition as NOATIME, resulting in much faster system operation as it no longer writes an updated time value each time a file is accessed.
+- ENABLED qrngd, short for Qualcomm Random Number Generation Daemon. This is a (not actually) hidden binary in our system that manages the HARDWARE entropy generator that we may as well be utilizing, and now we are, and it's awesome.
+- Updated some of our TCP defaults in the ramdisk with higher buffering values, as well as delack enabled by default for a little performance boost.
+- disabled knox in ramdisk again, as we really shouldn't be starting the useless service in the first place.
+- EVERYTHING is more stable now. The only DOWNSIDE is that the device seems a little hotter on first boot...but it calms down after a while.
+
 UPDATES - Mark45 - November 21, 2016
 CHANGELOG:
 - Updated remaining drivers to support cpuidleV2 (half of my code was already there, but due to a mixup the other half was missing the update)

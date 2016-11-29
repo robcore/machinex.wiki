@@ -2,6 +2,15 @@ Welcome to the machinex wiki!
 Really just a space for older changelogs.
 Older Updates:
 
+UPDATES - Mark47 - November 24, 2016
+CHANGELOG:
+- Further updates to our modem initialization, mainly GPIO pull related.
+- Massive update to our memory management, page_allocation that had been missing some crucial functions being called by a lot of our drivers/etc. This should make memory consumption way better and improve any FC issues, etc.
+- cleaned up a couple little "sync" calls that didn't belong.
+- BIG RTC fixes that help with suspend, as well as a new flag/hook for mm/pm_runtime/etc that helps discern when it is safe to sleep.
+- rmnet_usb (modem backend driver) corrected for proper ARM endianness (little endian, least significant bit).
+- perhaps more...
+
 UPDATES - Mark46 - November 22, 2016
 CHANGELOG:
 - URGENT - Fixed MAJOR flaw in my busybox installation. I have checked and double checked and all is set up properly now.

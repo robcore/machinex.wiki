@@ -1,6 +1,20 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
-Older Updates:
+Current Version: Mark49
+
+/*see my xda page for most recent changelog
+http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
+*/
+
+Older Updates: 
+
+UPDATES - Mark48 - November 28, 2016
+CHANGELOG:
+- Busybox is FINALLY being installed to my liking. It is ONLY in xbin and is working just fine. NOTE: after setting up all of your Synapse settings, a reboot will fix any Synapse-related bugs (mainly constantly showing that stupid "synapse couldn't apply your settings" message.
+- The rest, honestly, is comprised of just filling in the blanks between what I have already upstreamed, and what needs to be upstreamed for compatibility, etc. I have been working my tush off to try and get this thing officially to at least 3.5, and am a couple hundred patches away from doing so. Only issue is a need to synchronize the codebase between mm/swap/zcache/lmk which are all closely linked and MAJORILY fragmented in regards to their upstream journies. If you know me by now, though, you'll know that what I lack in talent, I make up for in persistence :)
+- Fixed the sound artifacts again.
+- Made some neato updates to our modem's backend that seem to be helping with stability, for those still having issues (mainly lower binned devices).
+- Try it out, it may have some bugs but that is the way it goes!
 
 UPDATES - Mark47 - November 24, 2016
 CHANGELOG:

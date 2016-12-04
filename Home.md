@@ -8,6 +8,21 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates: 
 
+UPDATES - Mark49 - November 29, 2016
+CHANGELOG:
+- Powersuspend 1.8.1 --> I had another look at the driver and made the following changes:
+a) dropped the autosleep, hybrid, and userspace modes in lieu of simply using the panel hooks, as panel mode is the only one that works consistently.
+b) removed the capability to write anything to the sysfs, so that the powersuspend driver is now simply a background driver that takes care of business without the need/ability to adjust from userspace.
+c) cleaned up the initialization code, and
+d) updated the workqueue to the more consistent sched_work instead of the deprecated queue_work using create_singlethread_workqueue. The Suspend/Resume function is WAY more consistent now, and is no longer queued using an interuptible method. I'm proud of this one!
+- Binder --> made the same workqueue change for Android Binder. It's actually where I got the idea for the powersuspend update.
+- WAY more backend bring up, getting us ever closer to (at least) linux 3.5, if not 3.6...
+- Re-enabled the RTB config option, as well as re-added the commandline entry for it. Turns out some parts of the msm-cpufreq driver rely on it for notifying state changes (very relevant for idling).
+- Re-enabled pre-allocated wifi, and I find that the connection is much more stable now. Especially because I also added some more dependency code for our codel net-queue (bql).
+- Disabled strict memory rwx. Though it may sound unsafe, it is actually a major cause of lots of the sluggishness for our device, so I think I made the right call. Besides, if you are rooted and using a custom kernel, you are opting for more control over your system anyhow ;) actually, this makes everything run more effortlessly.
+- Interactive and Alucard governor fixes, gonna do a governor fixing overhaul one of these nights and squash any silly timer bugs or doubled lines of code. I might actually make the default governor interactive for the next release, as it is BLAZING fast (eats battery with the tunables I set because I like speed, but that's what Synapse is for).
+- little bug fixes here and there, everywhere. I now have a separate repo that I am using as an external upstreaming branch, so this one will receive only stable/helpful patches from here on in....until I decide to experiment more and break everything ;) Enjoy!
+
 UPDATES - Mark48 - November 28, 2016
 CHANGELOG:
 - Busybox is FINALLY being installed to my liking. It is ONLY in xbin and is working just fine. NOTE: after setting up all of your Synapse settings, a reboot will fix any Synapse-related bugs (mainly constantly showing that stupid "synapse couldn't apply your settings" message.

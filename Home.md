@@ -7,6 +7,28 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates: 
+UPDATES - Mark51 - December 4, 2016
+CHANGELOG:
+- Synchronized the three board files' gpio pull values for MODEM startup, as one of my users reported an issue. Also I am reattempting an old hack that gives us the same modem reset capability as generic 8x60 devices...so...you know how the modem is. Fingers crossed!
+- Updated some of our driver framework to 3.5, so be warned that bugs could arise from this. However, based on my last few hours of testing, the device seems to be running even faster.
+- boosting updates to Machinactive
+- SYNAPSE - created an alternative configuration for users who aren't using an external SD card, so Synapse looks pretty again.
+- maybe more. been a long night. can't sleep.
+
+UPDATES - Mark50 - December 3, 2016
+CHANGELOG:
+- NEW Interactive Governor. It is a billion times faster and more stable than the last one, which was causing panicky issues.
+- NEW Governor by yours truly, Machinactive. I needed to replace electroactive because it was far too buggy, so machinactive is my solution for a performance-based interactive governor. It is based on hellsactive with a few additions/changes by yours truly, with more to come!
+- CPU-BOOST - Added back the ability to enable/disable input boost independantly from the the frequency selection, so you can have any of the boost functions running without dependancy on any of the others being enabled or disabled. (i still don't recommend disabling it though) It is controllable in Synapse.
+- Also I ensured that CPU BOOST respect CPU HARDLIMITS now.
+- State Notifier - changed the workqueue to a shared, system scheduled work function like powersuspend and binder, because anything controlling sleep shouldn't be rescheduled by the system.
+- more memory, scheduling, etc. updates as per usual.
+- WIFI - hacked a little trick to keep wakelocks down when device is idle.
+- Modem - I have been hacking away at the modem and subsystem restart code as per usual, and it isn't dropping for me at least.
+- MDNIE - Though I eventually want to implement full fledged mdnie hijack (which isn't too far off, btw), in the mean time I am sick of apps like CAMERA taking control of mdnie and changing the Scenario Mode behind our back. So I built in a little mdnie_lock that is similiar to Sound Control, in that NOTHING can be changed or altered when the lock is enabled. Controllable via Synapse.
+- Better slimbus adjustments for sound...
+- KNOWN BUGS: I am still working on that bloody sound artifact when the device is muted. HOWEVER, the issue is most likely the msm drivers attempting to apply digital mute but being overridden by the sound control locks. SO. I will continue working on it, but if it comes down to artifacts vs. NO Sound Control, I'm afraid the call would be to keep the artifacts because I flat-out REFUSE to give up sound control. If anyone familiar with the codecs can pitch in, I would be grateful!
+- Have fun kids.
 
 UPDATES - Mark50 - December 3, 2016
 CHANGELOG:

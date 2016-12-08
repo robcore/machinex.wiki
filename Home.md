@@ -1,12 +1,23 @@
 Welcome to the machinex wiki!
 Really just a space for older changelogs.
-Current Version: Mark49
+Current Version: Version mentioned below + 1.
 
 /*see my xda page for most recent changelog
 http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates: 
+
+UPDATES - Mark52 - December 6, 2016
+CHANGELOG:
+- Fixed Camera. WARNING: when you open your camera app you MAY get a message saying UPDATING CAMERA FIRMWARE. This is normal and it's not actually doing anything other than reading the appropriate camera binary info (hence the bug on the previous version.)
+- Fixed the mdnie sysfs "show" values so the system doesn't struggle with reading and changing them when it needs to. As a result, got better at scripting the backend. FYI the difference between [ $variable ] and [[ $variable ]] is intense! Double brackets for the win...
+- I am pretty sure the sound artifacts are gone, I've tried to make them happen but they refuse to bug out :D
+- Fixed an audio slimbus "wakelock" (sort of wake lock, it was a clock that wasn't sleeping properly, now it is)
+- A few networking updates here or there.
+- Returned a couple of clocks to their stock values.
+- This one runs pretty hot at first and then cools down, but remember you have thermal control options at your fingertips in Synapse! And you can always turn down screen brightness...
+
 UPDATES - Mark51 - December 4, 2016
 CHANGELOG:
 - Synchronized the three board files' gpio pull values for MODEM startup, as one of my users reported an issue. Also I am reattempting an old hack that gives us the same modem reset capability as generic 8x60 devices...so...you know how the modem is. Fingers crossed!

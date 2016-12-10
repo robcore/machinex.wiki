@@ -6,7 +6,16 @@ Current Version: Version mentioned below + 1.
 http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
-Older Updates: 
+Older Updates:
+
+UPDATES - Mark53 - December 8, 2016
+CHANGELOG:
+- Fixed an SSR callback notifier that was causing a kernel panic. Some subsystems on our phone just aren't meant to be restarted here and there. But luckily my testers' logs led me right to the offending driver (and even the commit that turned it evil).
+- Semi-Modernized the slimbus driver, at the very least separated out the driver in accordance with newer versions of it.
+- Updated my firmware building process, and now the sensor firmware even builds better! Doing things like auto-rotation during youtube playback will actually work now!
+- Speaking of firmware, I'm trying a little experiment with this release, and releasing a "TMO" version of the kernel. Apparently the TMO audience firmware alllows for wb-amr audio. I can't tell you if it will work on a EURO device, but it works on any I337(m) based device, but it may be worth a shot. If it ends up working for everyone, I will probably just switch to using that firmware.
+- Thanks to @Andycar , we now have the SCREEN FLICKER and ADAPTIVE CHARGE fixes available via SYNAPSE!
+- That's it I think, she is running well.
 
 UPDATES - Mark52 - December 6, 2016
 CHANGELOG:

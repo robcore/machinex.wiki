@@ -7,6 +7,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+
+UPDATES - Mark56 - December 10, 2016
+CHANGELOG:
+- REVERTED ALL PI1 CRAPPY UPDATES. Sorry guys, but samsung replaced a bunch of potential network leaks with memory leaks, and bluetooth sleeping failures, leading to modem failures, and kernel panics, and the list goes on. If you want security updates, don't root your phone, and definitely don't use custom kernels.
+- Reverted a couple of touch input patches which sucked, including enabling expanded abs.
+- fixed up a couple issues of cohesion between the 3 bloody different board files we use.
+- Added the ability to enable and disable Heads Up Notifications in Synapse, under Extras.
+- Probably more, but this bad boy runs well again. (finally)
+- Disabled pm async again.
+- I hate PI1.
+
 UPDATES - Mark55 - December 10, 2016
 CHANGELOG:
 - Same as below, but with the added benefit of --> no kernel panics from a couple of stupid camera/media-video patches I tried.

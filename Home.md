@@ -7,6 +7,9 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+UPDATES - Mark57 - December 11, 2016
+CHANGELOG:
+- shit i accidentally deleted the changelog before saving it.  oh well.  it was **almost** stable, but not really until my third test release after this version.  So...just look through my commits for this one, folks.
 
 UPDATES - Mark56 - December 10, 2016
 CHANGELOG:

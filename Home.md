@@ -7,6 +7,20 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+
+UPDATES - Mark58 - December 13, 2016
+CHANGELOG:
+- audio artifacts were broken and fixed again (?) --> again, comes with the territory of me trying to max it out
+- A TON of GPU/ION/IOMMU updates
+- Optimized video buffers for speed
+- Fixed runtime clock control for the MIPI (panel framework) interface. Samsung had hidden a bunch of functionality by intentionally mispelling RUNTIME as RUMTIME. Anyhow, now we have full hardware panel 60 fps support.
+- Hacked a little around the panel driver, we should see a little more diversity throughout the brightness levels. Also, reduced some logspam in that area.
+- Audio is crisper.
+- A TON of backend modem/usb/bluetooth driver updates that have now kept both radio and bluetooth pretty darn rock solid for a few days it seems. Note that I had one RR (kernel panic is the real term, a normal linux occurance when testing new code ;) ) when i left the phone to sleep with Location (gps) on. So... you know, turn off your gps if you're going to sleep.
+- SYNAPSE: updated READAHEAD to allow for 64kb MIN and 8192kb MAX for BOTH sdcards.
+- SYNAPSE: added a toggle under ADVANCED to enable or disable ADAPTIVE TIMER in the BAM DMUX driver. The BAM driver is responsible for a ton of information transfer between things like radio, usb, sound, etc, and has a FIXED timer by default. If you enable the ADAPTIVE timer, it will time out based on information load instead of its default fixed values.
+- I am currently experimenting with an IN rom method of dealing with radio hanging. If i determine it to be successful, I will pass it along via Synapse with the next release.
+
 UPDATES - Mark57 - December 11, 2016
 CHANGELOG:
 - shit i accidentally deleted the changelog before saving it.  oh well.  it was **almost** stable, but not really until my third test release after this version.  So...just look through my commits for this one, folks.

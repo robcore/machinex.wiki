@@ -8,6 +8,21 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark59 (Next2) - December 14, 2016
+CHANGELOG:
+- this is one of my "in between" builds that has some interesting features.
+- ACTUALLY fixed sound artifact.
+- release mmc wakelock on system suspend. This could either be great for battery life or cause random reboots. let's find out!
+- attempted to extend the range of brightness, needs further work.
+
+UPDATES - Mark59 - December 14, 2016
+CHANGELOG:
+- Audio timer tweaking, as well as a variable fixup in the power amp driver. Either way there are NO artifacts.
+- New ALL LOGS button in Synapse. I used a script to pull ALL of the logs and device properties, and zip them up using gzip so you have one file to send me instead of a million.
+- implemented per-thread vma caching, essentially a far more efficient way of caching work that so far has made the device far speedier, will check it for bugs, of course.
+- Far more robust and thorough folder creation process upon first boot.
+- General kernel, synapse, and ramdisk code improvements.
+
 UPDATES - Mark58 - December 13, 2016
 CHANGELOG:
 - audio artifacts were broken and fixed again (?) --> again, comes with the territory of me trying to max it out

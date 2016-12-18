@@ -8,6 +8,20 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark60 - December 16, 2016
+CHANGELOG:
+- Reverted the "mmc wakelock fix," as it DID end up causing random reboots when switching airplane mode on (how? qualcomm.)
+- UPDATED BUSYBOX version to 1.25.1, as well as my toolchain to Linaro optimized a15 cortex, hardfloat, graphite build, version 5.3.1. It is amazing in itself! Graphite offers an optimized memory algorithm called polyhydron. It makes this thing a hundred times better!
+- RADIO fixes, I no longer have data drops with some of the changes I've implemented.
+- Changed certain delayed workqueues BACK to queueing instead of modding as they needed to be originally set, not changed (my bad).
+- kgsl (gpu, graphics) memory optimizations, this thing is FAST
+- removed a power efficient workqueue in the network phy driver, too dangerous for such a core function.
+- crypto algorithm updates
+- time overflow check, making sure that the timer cannot overflow
+- PANEL - FINALLY got FAUXS COLOR PANEL TWEAKS WORKING!!! They are still in the same place as always, and unfortunately have two restrictions, 1) they only work once you lower the brightness by like 20%, because of my hacked higher brightness, 2) you have to change brightness to see a change. I am able to workaround that, but it utilizes a built in function that is fundamentally unsafe so I would rather not. It's a unique, interesting look though so feel free to try it out.
+- PANEL - Made the default panel color far more vibrant and "real" looking. Perhaps "saturated" is the way it looks. Either way, if you don't like it, it's not like you don't have a million options in Synapse to change color to your liking :)
+- This one is running pretty darn stable for me. Have fun.
+
 UPDATES - Mark59 (Next2) - December 14, 2016
 CHANGELOG:
 - this is one of my "in between" builds that has some interesting features.

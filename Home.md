@@ -8,6 +8,26 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark61 - December 18, 2016
+CHANGELOG:
+- Removed HIGHUSER Binder flag, as it doesn't seem to be helpful for Lollipop.
+
+UPDATES - Mark61 - December 18, 2016
+CHANGELOG:
+- Updated RAMDISK to PK2 binaries, and already have samsung working on releasing the sources to us to see if there is anything there that is more useful than bloody PI1 was.
+- RCU timing mechanism --> updated it to use a much simpler, short-interval friendly timer over the hrtimer that was being used before, which wasn't optimized for such usage.
+- mdm2ap [modem to APPS] gpio - increased the pull mA value in the board to match the gpiomux value, which is 8mA as opposed to the (better for battery, but worse for a stable connection) 2mA it was before.
+- lowered preemption latency in smp processing, exported qup_i2c so that drivers that rely on it earlier in the boot cycle can call it, applied some awesome upstream patches to our panel driver framework...man that's just the beginning
+- major updates to vfs, ext4, mmc core (set the voltage only at power up, not at every scan)
+- tty/serial updates - including some manual edits from yours truly to fix up the locking and occasional sleeping while atomic BUG i would see in some of the logs. Bluetooth, radio, and wifi should sleep better now. (hopefully, but you still may want to turn BT off while sleeping)
+- mdm9215 (our modem) now has mechanical headset detection alongside the mainboard.
+- MASSIVE upgrade to our generic clock framework
+- removed a 1ms delay from emmc card reading process as it was required years ago for older sandisk cards but not anymore
+- trimmed some fat, upstreamed here and there
+- Added device props to the ALL-LOGS function, so I can see if there are any build properties giving you trouble while debugging your logs.
+- Changed BINDER flags to HIGHUSER. If anyone has binder issues, I will revert this. But so far it is working well :)
+- More I'm sure, you'll notice this is the FASTEST build I've made yet.
+
 UPDATES - Mark60 - December 16, 2016
 CHANGELOG:
 - Reverted the "mmc wakelock fix," as it DID end up causing random reboots when switching airplane mode on (how? qualcomm.)

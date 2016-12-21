@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark62 - December 19, 2016
+CHANGELOG:
+- HUGE update
+- Completed a patchset in MM (memory management) that I have been working on for a couple months now! AND finally got it all compatible and smoooooth. Seriously, it will feel like a new phone.
+- Synaptics touch driver - turns out the driver was using fb_notifier by stock defaults as its sleep/resume mechanism, I changed it to power suspend and now sleep seems even better.
+- Updated some ipc_mqueue parts, for greater compatibility with what is now pretty much a Linux 3.5 base.
+- nfs updates
+- Went on a logspam hunt.
+- Removed Power Efficient workqueue option from Synapse again. This time because, upon reviewing the code, I am entirely convinced that they are dangerous and unstable unless starting from a much higher kernel base. Their hooks have been removed from all of my code and now only their dormant skelaton remains should I should to implement them again in the future. Don't argue this one, you won't win.
+- started working on a couple little projects that won't see the light of day for a while, but future planning is an important part of any big project.
+
 UPDATES - Mark61 - December 18, 2016
 CHANGELOG:
 - Removed HIGHUSER Binder flag, as it doesn't seem to be helpful for Lollipop.

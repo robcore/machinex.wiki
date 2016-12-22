@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark63 - December 20, 2016
+CHANGELOG:
+- another HUGE update
+- a great deal of updating to mmap, domain and memory management
+- some fuse/ext4/fat updates
+- MSM IPA DRIVER --> this is more of a framework than a single driver, which will eventually take over msm subsystem communication.
+- VREG updates for reading/writing voltage directly to pmic instead of acting on cached values, meaning everything is calculated in real time
+- included rmnet_bam driver, and it is working, and radio/wifi are as stable as ever.
+- many more under the hood updates.
+- i guarantee you your device will have never felt so responsive/fast. Enjoy! 
+
 UPDATES - Mark62 - December 19, 2016
 CHANGELOG:
 - HUGE update

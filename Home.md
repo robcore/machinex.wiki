@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark64 - December 22, 2016
+CHANGELOG:
+- more core upstreaming (eventual goal is to get cool stuff like zcache, etc working)
+- FIXED voice call bugs
+- FIXED slimbus issues/anything else related to slimbus/audio/etc.
+- MAJOR work done on BLUETOOTH SLEEP --> PLEASE try it out and send me logs if you have problems still.
+- Kernel base is now pretty much somewhere between 3.5-3.6, however I will keep the versioning at 3.4 for certain functions that depend on kernel_version conditionals.
+
 UPDATES - Mark63 - December 20, 2016
 CHANGELOG:
 - another HUGE update

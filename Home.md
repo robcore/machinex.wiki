@@ -8,6 +8,13 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark65 - December 26, 2016
+CHANGELOG:
+- Pretty much just a maintainence release with tons of the usual core updates (over 400 commits worth).
+- Way faster though, and very stable. (finally)
+- Also added a zip binary in sbin, and updated the "All Logs" feature in Synapse to zip up the logs instead of the frustrating gzip we were using before. That said, now you have a zip binary that you can use for anything.
+- Updated Synapse to show current random Entropy available.
+
 UPDATES - Mark64 - December 22, 2016
 CHANGELOG:
 - more core upstreaming (eventual goal is to get cool stuff like zcache, etc working)

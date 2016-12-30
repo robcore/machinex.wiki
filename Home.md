@@ -8,6 +8,13 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark66 - December 29, 2016
+CHANGELOG:
+- More dma/cma/memory updates
+- This is another stability update, one that will make your phone feel far more...solid I would say.
+- Warning, I can only test on firmwares up to PA1, as anything above that requires a bootloader/modem combo that won't be released for my variant. It is a limitation, yes, so if anyone has an extra i9505...
+- it's pretty rock solid man, got a lot of fs bringup to do in the near future.
+
 UPDATES - Mark65 - December 26, 2016
 CHANGELOG:
 - Pretty much just a maintainence release with tons of the usual core updates (over 400 commits worth).

@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark67 - December 30, 2016
+CHANGELOG:
+- FIXED a RANDOM REBOOT issue occuring rarely when switching on airplane mode that was caused by bluetooth (even when it wasn't on), involving some well placed config changes, as well as a couple hacks, and topped off with some choice picks from @dorimanx (thanks man)
+- One BIG dma/cma update that rocks for gpu/ion-related memory mapping, essentially makes over-mapping memory a stable process as opposed to the method being used before.
+- MAJOR FS updates that are making this badboy FLY and the battery life pretty great too.
+- Due to the filesystem changes, I now perform fstrim only on FIRST BOOT upon installing this kernel, as it really helps with some of the clutter that comes with changes to how the filesystem is handled.
+- We are inching closer and closer to some of the biggest changes our kernel/device will ever see.
+
 UPDATES - Mark66 - December 29, 2016
 CHANGELOG:
 - More dma/cma/memory updates

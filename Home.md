@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark68 - January 2, 2017
+CHANGELOG:
+- Fixed an issue with mdm/bam_dmux that was resulting in a crash
+- Fixed a couple short-lived bugs that Mark67 introduced but were fixed almost immediately in a beta release.
+- More of the massive fs backend updates, as well as updates to the namespace backend that have started a mass-transformation to the current kuid kgid setup over uid gid (with a wrapper for compatibility, of course).
+- Added a tcp congestion algo driver called sociopath, basically a standalone reno with some maxxed out tunables. It's...well it's reno...
+- Work work work, it's all i do, enjoy.
+
 UPDATES - Mark67 - December 30, 2016
 CHANGELOG:
 - FIXED a RANDOM REBOOT issue occuring rarely when switching on airplane mode that was caused by bluetooth (even when it wasn't on), involving some well placed config changes, as well as a couple hacks, and topped off with some choice picks from @dorimanx (thanks man)

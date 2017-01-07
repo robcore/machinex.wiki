@@ -8,6 +8,12 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark69 - January 4, 2017
+CHANGELOG:
+- More backend bringup, primarlily within the vfs/fs/block subsystems in order to catch up with our mm/scheduling code. I'm close! Soon I will be able to get back to scheduler/mm/general upstreaming.
+- Against my better judgement, but due to constant harrassment from my lovable testers, I have implemented very very rudimentary pre-made presets in Synapse. Don't get too excited, as I am not a very adventurous tunable tweaker.
+- As always, more to come.
+
 UPDATES - Mark68 - January 2, 2017
 CHANGELOG:
 - Fixed an issue with mdm/bam_dmux that was resulting in a crash

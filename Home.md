@@ -8,6 +8,15 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark70 - January 6, 2017
+CHANGELOG:
+- I worked hard to make this one a stable one for you guys
+- FS bring up is finished up to the point where binder becomes involved, there is a small patch set that I will need to do some custom hacking through in order to maintain compatibility with our HAL, so wish us all luck in that area because any continued development of this kernel sort of hinges on that area.
+- Fixed an issue with Synapse displaying the annoying message every time it opened.
+- Fixed a kgsl suspend issue that was caused by an "optimization" patch for our 3d gfx driver. Learned my lesson there.
+- Added an extra battery savings preset made by one of my friends/testers Rollo. It's a bit of a drastic profile if you ask me, but he swears by it.
+- Enjoy 
+
 UPDATES - Mark69 - January 4, 2017
 CHANGELOG:
 - More backend bringup, primarlily within the vfs/fs/block subsystems in order to catch up with our mm/scheduling code. I'm close! Soon I will be able to get back to scheduler/mm/general upstreaming.

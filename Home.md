@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark71 - January 8, 2017
+CHANGELOG:
+- HSIC backend bringup
+- GPU/KGSL bringup
+- Synapse - fixed up the presets functionality, especially switching from Rollo's Battery Saver to the others.
+- SOUND - extended the min/max dB range to -30 and 30. BE CAREFUL, IT GETS LOUD and WILL break your speaker.
+- I'm working on some other fixes as I write this, but it's working pretty well thus far with this configuration.
+
 UPDATES - Mark70 - January 6, 2017
 CHANGELOG:
 - I worked hard to make this one a stable one for you guys

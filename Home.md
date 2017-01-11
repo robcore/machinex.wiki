@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark72 - January 8, 2017
+CHANGELOG:
+- Fixed a stupid mmc suspend/resume bug
+- Personally added a check for first boot in State Notifier so that it's call is skipped when the screen first comes on. I know judging from the logic of the driver that it's partially overkill, but rather safe than sorry and it has been bugging me to no end.
+- Fixed a LONG standing Workqueue bug from a doubled patch that was probably added months ago. THIS FIXES MOST THINGS.
+- Added and updated Qualcomm's hardware JPEG 1.0 driver, as well as updated the hardware crypto driver a great deal.
+- It's lookin good so far. Enjoy.
+
 UPDATES - Mark71 - January 8, 2017
 CHANGELOG:
 - HSIC backend bringup

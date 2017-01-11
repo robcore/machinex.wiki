@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark73 - January 11, 2017
+CHANGELOG:
+- MAJOR UPDATE!!!!! I have caught up on the FS commits I had been missing previously, including a very tricky to implement BINDER commit that makes our device run like a billion percent faster!!!!!!!! I HAVE BEEN TRYING TO DO THIS FOR MONTHS!!!!!!!
+- So far I believe I have done some good work in the Wifi/mmc/alarmtimer suspend/resume code. For instance, I am using an older (legacy style) suspend/resume method for mmc that seems to be more agreeable to our wifi drivers (which are somehow linked because everything on our board is wtf). Also, I personally hacked in pm_ops for our sec_fuelguage driver and took some updates from Note3/GS5 sec_battery code to make it poll less often, which saves us battery and is safer for suspend. MMC is still a PITA and a WIP, but I have some leads on it that may help...so far i have bandaided it'
+- Synced our IDR lib with 3.6
+- a ton of ext4 updates
+- a MODEM fix that may or may not be useful for those of you having issues. I'm lucky I guess, I don't have issues with or without the "soft reset" function that was taking place on boot, but I disabled it for now in hopes that avoiding it means those of you folks with unlucky hardware catch a break. The logic is sound anyhow, as the modem driver ENSURES that the soft reset happens on shutdown/reboot anyway, so doing again on boot is probably overkill for some people's radios.
+- For those of you on ported roms having gaming issues, perhaps the game manufacturer is expecting a higher version of binder that uses an upstreamed, low-level fd_install syscall...either way I've implemented it along with the fs updates mentioned above, so fingers crossed it helps.
+- Enjoy folks, this one is a big deal. (pretty much my personal best thus far)
+- Except for the need I have to update mmc...
+
 UPDATES - Mark72 - January 8, 2017
 CHANGELOG:
 - Fixed a stupid mmc suspend/resume bug

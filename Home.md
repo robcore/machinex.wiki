@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark74 - January 11, 2017
+CHANGELOG:
+- A few more updates to mmc and timer logic to help with our stubborn mmc driver.
+- Stabilized mdm a little more (to the best of my ability thus far, at least). I will keep working on it.
+- Grabbed an important patch from the mailing list --> http://www.spinics.net/lists/stable/msg01396.html that should fix some of the URB unlinking errors we have seen when radio issues comes up.
+- More updates, here and there, to the blk_issue_rq functionality that I *think* solves a MAJOR issue we were seeing. When your device wakes up and the apps are force-closing, etc, this was a patch that was directly linked to the backtracing I did.
+- Got rid of the unused adsp ion heap that we don't use and takes up memory that can be used for our needs instead of wasted!
+
 UPDATES - Mark73 - January 11, 2017
 CHANGELOG:
 - MAJOR UPDATE!!!!! I have caught up on the FS commits I had been missing previously, including a very tricky to implement BINDER commit that makes our device run like a billion percent faster!!!!!!!! I HAVE BEEN TRYING TO DO THIS FOR MONTHS!!!!!!!

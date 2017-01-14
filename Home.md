@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark75 - January 12, 2017
+CHANGELOG:
+- NEW UNINSTALLER - I moved the Synapse apk into its own folder in priv-app, so the new uninstaller is a must.
+- Upstream patches for linked lists, smp (now it is PER CPU), and timekeeping code
+- Working on any restart bugs from alarmtimer sleeping by updating the driver as well, not entirely finished but got a good head start and am seeing good results.
+- Added Synapse settings to control MMC Dynamic Clock tunables.
+- Fun stuff, lots of maintenence patches.
+
 UPDATES - Mark74 - January 11, 2017
 CHANGELOG:
 - A few more updates to mmc and timer logic to help with our stubborn mmc driver.

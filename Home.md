@@ -8,6 +8,15 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark76 - January 13, 2017
+CHANGELOG:
+- Upstreamed a lot of timekeeping code with more to come.
+- Major work on the msm_sdcc controller which was the source of the panics (the systemui crash, etc)
+- Some block/mmc updates related to the above
+- Added a button in the Memory section to do a FULL cache drop, which does the regular cache drop plus removes app caches (takes longer but frees up lotsa stuff).
+- MSM LPM patches, BAM patches, a ton of odds and ends here and there. I added in upstreamed pm runtime force suspend/resume functions that I might use if I see further callback errors that could use a little weight, we'll see.
+- Faster, better, more reliable. SEND ME LOGS INSTEAD OF JUST POSTING.
+
 UPDATES - Mark75 - January 12, 2017
 CHANGELOG:
 - NEW UNINSTALLER - I moved the Synapse apk into its own folder in priv-app, so the new uninstaller is a must.

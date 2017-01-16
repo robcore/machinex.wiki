@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark77 - January 14, 2017
+CHANGELOG:
+- FIXED the dpm run callback/mmc suspend resume issue utilizing some hacking and fixing missing alarmtimer suspend resume code. (knock on wood)
+- Thanks to the above, utilizing async suspend by default.
+- INTELLITHERMAL - exported the number of frequency steps to lower during frequency mitigation to sysfs, and included it as a setting in Synapse. Faster frequency mitigation could mean lower heat and faster return to regular operating freqs.
+- Added some neat upstreamed backend code.
+- Changed Intelli_plug defaults to be WAY more aggressive, so you should see a lot less lag. You may want to adjust according to your preferences (especially if you're a battery person).
+- Workqueue updates (they are awesome ps)
+- Things are rocking.
+BLUETOOTH IS BUGGERED!!! WORKING ON IT!!!!
+
 UPDATES - Mark76 - January 13, 2017
 CHANGELOG:
 - Upstreamed a lot of timekeeping code with more to come.

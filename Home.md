@@ -8,6 +8,14 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark78 - January 15, 2017
+CHANGELOG:
+- FIXED BLUETOOTH - I personally had a look at the driver, compared it to better versions of the driver, and hacked in a working solution for now. Might have glitches but for now at least it works (and sleeps) without panicing.
+- Faster KGSL pmqos levels.
+- Added the LPM test framework and updated the lpm resources a bit
+- Continued transferring UAPI related headers to their own folder within include
+- Things are going well.
+
 UPDATES - Mark77 - January 14, 2017
 CHANGELOG:
 - FIXED the dpm run callback/mmc suspend resume issue utilizing some hacking and fixing missing alarmtimer suspend resume code. (knock on wood)

@@ -8,6 +8,15 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark79 - January 17, 2017
+CHANGELOG:
+- BIG bluetooth updates. I basically used as much logic from Sammy sources from more recent devices (note 4 mainly for this one), and fixed all of the sleeping while atomic BUGS. That said, I've done what I can for now with the driver with the limited time that I have for it, so I also integrated the option to turn off the wake lock for it in Synapse under the POWER menu. There are also some new settings in there for you to check out.
+- FS updates, I am *this close* to the overhaul of the scheduling code I can taste it! But until then our filesystem logic is getting better and better.
+- Changed the "battery full" logic back to Euro sources from I337m sources, battery life seems better.
+- Bumped out some of our gpu bandwidth values as per hardware reference design specs.
+- Like just a TON of low level updates that explaining here wouldn't do justice. I definetely recommend having a look at my recent commit history if you're interested.
+-Enjoy!
+
 UPDATES - Mark78 - January 15, 2017
 CHANGELOG:
 - FIXED BLUETOOTH - I personally had a look at the driver, compared it to better versions of the driver, and hacked in a working solution for now. Might have glitches but for now at least it works (and sleeps) without panicing.

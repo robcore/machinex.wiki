@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark80 - January 21, 2017
+CHANGELOG:
+- Updated bluetooth to use my Note3's bluesleep driver. So far I am seeing less errors.
+- Backported Android's alarm driver and the kernel/time/alarmtimer core from linux 3.14.
+- **NEW** POWERSUSPEND Version 2.2. Driver now handles fast screen on/off events properly by ensuring that the previous workqueues acquired for a state change are cancelled upon changing to a new state. Applied the same logic to STATE NOTIFIER.
+- Also incorporated sysfs options to sync the filesystem on powersuspend and autosleep. Both are available in Synapse. If you are worried about filesystem corruption upon suspending, choosing one of these options might be a good idea. HOWEVER, note that syncing is an expensive operation so it will take longer to enter into suspend.
+- A TON of sequential PM updates (I am simply going through all of the patches from 3.4-3.14, so we are getting updates all the way through my endeavors. Our base as of last night is 3.7)
+- Wifi now utilizes the installed SYSTEM's firmware instead of relying on older kernel configurations, so this should improve compatibility with newer firmwares (fingers crossed, though, I mean I can't really test that).
+- GUTTED a ton of config options that brought the kernel size down to like 9.8 MB's or so. If anyone misses having cifs let me know, but for now I prefer not using it.
+- General backend updates as per usual. I am updating everything found in the /kernel, /lib, /mm, /block, /fs and /drivers (drivers can be tricky, I use my discernment in this area) sections that are built for our device in my attempt to get us to 3.10ish, so those backend updates are ALWAYS a part of these updates. Again, if you're interested, feel free to check out my (heavily curse-word-laden/NSFW) commit history to see where we stand. Apologies for my foul mouth but, to my defense, it's not as bad as Linus'...lol.
+- Have fun!
 UPDATES - Mark79 - January 17, 2017
 CHANGELOG:
 - BIG bluetooth updates. I basically used as much logic from Sammy sources from more recent devices (note 4 mainly for this one), and fixed all of the sleeping while atomic BUGS. That said, I've done what I can for now with the driver with the limited time that I have for it, so I also integrated the option to turn off the wake lock for it in Synapse under the POWER menu. There are also some new settings in there for you to check out.

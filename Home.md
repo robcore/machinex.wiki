@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark81 - January 22, 2017
+CHANGELOG:
+- Reverted a "hack" that some of tried to make wifi sleep better. It doesn't work for us so I dropped it. Instead I borrowed wifi sleep logic from an updated version of the bcmdhd 4335 driver and it's napping like a baby.
+- Implemented a little google services wakelock fix for a friend of mine, but I figure anyone having issues there will find useful.
+- Turned OFF protected hardlinks and symlinks by default, it was a patch known to have adverse affects on some userspace programs.
+- freezer and percpu semaphore updates
+- switched to a freezable workqueue for secbattery so it wakes the device less often while sleeping.
+- Added Synapse toggles in the Memory section to fine tune some of the new VM Pressure tunable I've added. Explanations for them can be found in Synapse.
+- Some kgsl/mdp updates that make the screen colours look beautiful.
+- This bad boy is FAST.
+
 UPDATES - Mark80 - January 21, 2017
 CHANGELOG:
 - Updated bluetooth to use my Note3's bluesleep driver. So far I am seeing less errors.

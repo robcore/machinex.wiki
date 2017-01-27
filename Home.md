@@ -7,6 +7,21 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+UPDATES - Mark82 - January 25, 2017
+CHANGELOG:
+- HUGE
+- Repaired all of the HW IRQ's (hardware interrupts) that required an IRQF_ONESHOT flag because they weren't being handled properly. Upon doing this, I witnessed my first dmesg without any significant error messages. It was monumental.
+- MAX77693 - this is a central hub that is completely responsible for vibration, charging, etc, and has seen a major overhaul. It no longer fails upon request of a registration if the registration needs to be deferred. Also, imported MUCH BETTER logic into the sec fuelgauge driver from the Note4 sources. We now have a much more stable battery/charging mechanism.
+- Fixed wifi issues for most people. I was experimenting allowing the rom's updated firmware to be used for wifi instead of the stock internal, but this makes wifi bug out for those whose models (mainly the i9505z ones) aren't compatible with the updated firmware present in the rom they are using. Personally the change made my wifi work way better, but I would rather have this be universally compatible than working exceptionally for some and poorly for others. This way we all get kind of "meh" average.
+- Cut down the chance of an alarmtimer bug causing the system not to suspend properly, so the window in which the alarmtimer can be woken up again during the suspend process is miniscule (5 milliseconds).
+- RPM - LOW POWER - Switched our Low Power mode for CPU suspend to HSFS over GDHS, which has the added benefit of reduced voltage drain and it flushes the L2 cache upon suspend.
+- Interactive based govs - went through and fixed ALL of them to ensure that they are computing the load average from CURRENT frequency, not the target frequency. I had updated some of my govs for this but not all, so now they are all up to scratch.
+- Updated Machinactive to be even more zippy.
+- For hsic, here is a commit message that I made: "msm hsic - sleep is being called with spinlocks held. That is how scheduling while atomic happens. Changed instances of usleep range and msleep to mdelay"
+- CGROUP, SMP, CFQ, and ASIC updates.
+- Hacked our PANEL driver to allow HIGH BRIGHTNESS MODE to persist between screen off/on events, also hacked it to actually print its value in its sysfs interface to allow for a proper Synapse implementation. You can now enable/disable it via a checkbox, which includes the ability to have it set by default if you so choose (dangerous to an extent guys, so be careful of course.)
+- HACKED a SIGNIFICANTLY STRONGER HAPTIC feedback strength into our motor's duty cycle, and removed conditions based on Vibetonz' testing commands. So now you have a truly unlocked, powerful haptic device. I separated it into its own Synapse section that will be updated if I choose add sweep2wake stuff or what have you. Also included is the ability to set your capacitative button lights directly with the hardware, as opposed to relying on Sammy settings.
+- More probably, as per usual, supply me with logs if you have issues. If not, your issues mean nothing to me.
 
 UPDATES - Mark81 - January 22, 2017
 CHANGELOG:

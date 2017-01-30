@@ -7,6 +7,19 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+
+UPDATES - Mark83 - January 27, 2017
+CHANGELOG:
+- ALSO HUGE - alarmtimer - looks like i was at 50 ms, brought the window down to 5 ms and am considering going even shorter. Problem is, we have a VERY brief window in which alarmtimer can wake the device while PM suspend routines are taking place, and this can lead to some major problems that *will* be updated in sequence (so after another 8000 patches or so.
+- A LOT of backend/fs/mm/scheduling patches that are getting us closer to the promised land of power-aware scheduling!
+- SMP updates, CMA updates, RCU updates...the list goes on!
+- Turned off a ton of debugging, and made a lot of tracing functions safe (funny how the very tools we use to find issues can be the cause)
+- Faster networking, faster fiie management...just better everything man.
+- Synapse bug fixes and tweaks, also included a VERY rudimentary "night mode" that is just me setting the brightness low manually. By special request. I will make it better though eventually.
+- Ramdisk improvements.
+- Code base is getting close to 3.8 now. I actually went even further this evening but without testing odds are you all would have gotten unexplained page-faults, so this is the "safe" verison.
+- More probably, as per usual, supply me with logs if you have issues. If not, your issues mean nothing to me.
+
 UPDATES - Mark82 - January 25, 2017
 CHANGELOG:
 - HUGE

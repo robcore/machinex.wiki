@@ -8,6 +8,16 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark84 - January 29, 2017
+CHANGELOG:
+- About 600 patches worth of memory, rcu, filesystem, and general core updates.
+- BIG timer updates, including some that I had to personally port to our source.
+- Synapse - Now has options to force load wifi module if you have issues. DON'T USE OFTEN, it is not stable.
+- Synapse - added LED low power mode, and made my backend way more consistent.
+- SIMPLE GPU GOVERNOR REMOVED -> it was causing pagefault issues.
+- ADDED a whole new Policy Governor that works as a trustzone replacement. Based on msm dcvs, tommygreenexus' conservative, and devfreq governors I drew from. It is called Machinactive, not to be confused with the CPU governor of the same name.
+- It's going well, more to come.
+
 UPDATES - Mark83 - January 27, 2017
 CHANGELOG:
 - ALSO HUGE - alarmtimer - looks like i was at 50 ms, brought the window down to 5 ms and am considering going even shorter. Problem is, we have a VERY brief window in which alarmtimer can wake the device while PM suspend routines are taking place, and this can lead to some major problems that *will* be updated in sequence (so after another 8000 patches or so.

@@ -8,6 +8,22 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark85 - February 3, 2017
+CHANGELOG:
+- Updated workqueues to linux 3.8, also memory management and fs handling.
+- Many bugfixes, though I am still working on an annoying one with WiFi not creating the proper files on boot, as well as some tethering issues that have cropped up due to the same core issue. I am working hard at it!
+- Implemented some of my own fixes to the mdm/usb infrastructure to prevent stalls and sleep issues.
+- More PM fixes and updates, getting there at least.
+- Removed the useless "Force Load WiFi module" Synapse buttons because they never worked properly.
+- Updated WiFi to PK2 sources because it actually fixed *some* of the issues.
+- ARM/MSM specific DMA/IOMMU/CPU updates.
+- Speaking of CPU, I have the framework in place to update all of the demand-based to the 3.10 versions , now "all" I have to do is go through EVERY SINGLE BLOODY GOVERNOR and rework them. It's just time consuming and tedious so I'll probably have it ready next version.
+- A couple of small video driver updates that fixed a couple of small bugs.
+- GIC/HARDWARE interrupts are now updated to be called directly instead of going through a stupid wrapper that slows stuff down. Also FASTPATH updates.
+- CPUTIMER updates.
+- Reduced the dreaded "alarmtimer" bug potential by making our window of when it can ruin our day account for anything less than ONE millisecond, and I will reduce it further if need be. Just watch me.
+- She's a beaut, this one.
+
 UPDATES - Mark84 - January 29, 2017
 CHANGELOG:
 - About 600 patches worth of memory, rcu, filesystem, and general core updates.

@@ -8,6 +8,16 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark86 - February 7, 2017
+CHANGELOG:
+- So the dreaded mmcqueue/sdcc sleep of death issue that was causing apps to stop upon waking has been attacked with heavy fire. I couldn't find any reasonable upstream code that solved the problem so i compared ours to the S7's 3.18 base and found a working solution that I imported and haven't seen any issues yet!
+- Tons more MM/FS/etc updates.
+- I might be forced to implement zcache/zram soon because our mm has no where else to go.
+- KSM updates
+- Kernel now boots with Performance Governor as default, and then switches to Interactive on boot.
+- Synapse adjustments - fixed profiles, and added a few other little tweaks. You can now set your entire SELinux policy to allow everything at the click of a button. Not really necessary as our kernel is permissive, but I like to stick it to samsung in any way possible.
+- Running nicely.
+
 UPDATES - Mark85 - February 3, 2017
 CHANGELOG:
 - Updated workqueues to linux 3.8, also memory management and fs handling.

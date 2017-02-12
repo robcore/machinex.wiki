@@ -8,6 +8,13 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark87 - February 8, 2017
+CHANGELOG:
+- Updated swap space to use a separate swapspace per partition, included having to manually adjust zswap and the low memory killer accordingly. The majority of our LMK is from the note4 3.10 kernel.
+- FINALLY completed a patchset I've been working on in MM. A VERY stupid reason was holding me back for like two weeks and then last night I solved it in under a minute. Programming is funny that way.
+- More fs updates, and performance is smooth so far. You'll also notice it eats less ram.
+- This version is FINALLY something I'm pleased with.
+
 UPDATES - Mark86 - February 7, 2017
 CHANGELOG:
 - So the dreaded mmcqueue/sdcc sleep of death issue that was causing apps to stop upon waking has been attacked with heavy fire. I couldn't find any reasonable upstream code that solved the problem so i compared ours to the S7's 3.18 base and found a working solution that I imported and haven't seen any issues yet!

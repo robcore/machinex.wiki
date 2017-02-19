@@ -8,6 +8,17 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark88 - February 12, 2017
+CHANGELOG:
+- Fixed wireless charging causing unneccessary wakelocks by using newer sammy kernels as reference, and applying some of the knowledge I've gained from this project/studying in order to make a few custom changes for the better. Tested and confirmed working by @Corduroysack
+- Pretty sure I have fixed the MMC sleep of death that was causing the SystemUI failures for real...I hope so at least. But I think so.
+- Wireless and Wifi are FASTER now, and I am still working on hotspot and the initial install of the module files. Keep your fingers crossed and get at me if you are familiiar with broadcom/dhd firmware loading!
+- For the first time I witnessed the "PM - some devices failed to suspend or early wake event detected," log that usually signals doom for us, but followed by CONTINUING TO OPERATE NORMALLY AND GO TO SLEEP AFTER THAT!!! WHOO!
+- Various ext4, fs, mm, slub updates.
+- Ported in and am using the msm-i2c V2 driver.
+- Updated the Permissive Supolicy function in Synapse to be able to be loaded at boot, added the ability to toggle hdcp (hdmi content protection) if you require it.
+- Ramdisk updates.
+
 UPDATES - Mark87 - February 8, 2017
 CHANGELOG:
 - Updated swap space to use a separate swapspace per partition, included having to manually adjust zswap and the low memory killer accordingly. The majority of our LMK is from the note4 3.10 kernel.

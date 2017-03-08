@@ -8,6 +8,13 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark89 - February 19, 2017
+CHANGELOG:
+- Updated ramdisk binaries to QA1
+- Some more ridiculously huge updates to filesystems, memory management, workqueues, rcu, scheduling, etc. I have now caught up and am preparing to unleash full, tickless, scheduling properly.
+- I aimed to go for SUPER STABLE with this one. My phone has been on for the last 40 hours without a hiccup, and its performing better than the stock configuration on my note3.
+- ONLY BUG LEFT that i know of is a kernel panic after shutting off mobile hotspot. I'm finding it. There is a scheduling routine somewhere between locks in the wifi driver that shouldn't be that way. I will find it and eliminate it. Till then, it works, just be prepared for the reboot afterwards.
+
 UPDATES - Mark88 - February 12, 2017
 CHANGELOG:
 - Fixed wireless charging causing unneccessary wakelocks by using newer sammy kernels as reference, and applying some of the knowledge I've gained from this project/studying in order to make a few custom changes for the better. Tested and confirmed working by @Corduroysack

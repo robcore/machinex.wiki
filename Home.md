@@ -8,6 +8,26 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark90 - March 8, 2017
+CHANGELOG:
+- Personally hacked/fixed the screen dimming driver to ensure that we have full control over its operation. If you want a dimmer screen than what my kernel offers, I encourage you to just use the KCAL/fb-colour options to reduce overall brightness. Just reduce all three of the values by them same amount and voila!
+- Returned the battery driver to *mostly stock.
+- Created a better, more effective method of managing workqueue worker_id creation.
+EDIT: Power Efficient workqueues are still not cool.
+- Personally created a freezer/pm solution to ensure that almost nothing can interrupt the freezing/pm sleep process, and when it does it is correctable.
+- IMPLEMENTED PARTIALRESUME, and updated driver created by google to handle quickwakeups and their return to sleeping.
+- COMPLETE update of module-loading mechanism to beyond linux 3.8, and I will continue working in that area.
+- Built a semi-custom solution for the modem/subsystem restart driver.
+- msm/cpuidle updates
+- scheduling/rcu/fs/irq updates
+- added a commandline entry for contigious memory allocation for the modem firmware in the ramdisk.
+- Complete overhaul of platform smp driver (TODO: update main cpufreq driver to reflect some of the changes)
+- removed some annoying/memory consuming logging in the rpm resources framework.
+- 20974: that is the number of commits I have made to this project.
+- Made it a beast again.
+- ONLY BUG LEFT that i know of is a kernel panic after shutting off mobile hotspot. I'm finding it. There is a scheduling routine somewhere between locks in the wifi driver that shouldn't be that way. I will find it and eliminate it. Till then, it works, just be prepared for the reboot afterwards.
+- Enjoy.
+
 UPDATES - Mark89 - February 19, 2017
 CHANGELOG:
 - Updated ramdisk binaries to QA1

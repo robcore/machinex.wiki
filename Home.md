@@ -8,6 +8,16 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark91 - March 14, 2017
+CHANGELOG:
+- Better sequencing, half-hacked by me in order to allow the sched clock to use non-locking, 64 bit, high-resolution timers.
+- Better initialization order of cpu drivers to allow for proper hotplugging.
+- A half hacked fast-charge driver update that is a work-in-progress and not quite ready. It is in Synapse but I labelled it "DO NOT USE" for good reason...
+- Converted the compiler config option "MSM_RQ_STATS_BE_CONSERVATIVE" to a runtime option available via sysfs, adjustable under "HOTPLUGS" in Synapse.
+- CPU IDLE driver updated to linux 3.10.
+- the usual core updates
+- a few cleanups and handy features in Synapse.
+
 UPDATES - Mark90 - March 8, 2017
 CHANGELOG:
 - Personally hacked/fixed the screen dimming driver to ensure that we have full control over its operation. If you want a dimmer screen than what my kernel offers, I encourage you to just use the KCAL/fb-colour options to reduce overall brightness. Just reduce all three of the values by them same amount and voila!

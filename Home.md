@@ -8,6 +8,18 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark92 - March 17, 2017
+CHANGELOG:
+- Simplified and streamlined the Alucard Hotplug driver.
+- SMP/boot updates, including some logic pulled straight from the latest mainline 4.11 RC build.
+- Battery driver improvements.
+- Made a couple of manual adjustments to the partial_resume/suspend_again code that includes platform_suspend_again, which has helped quell callback issues and restored idle to a battery saving masterpiece.
+- More scheduling/timekeeping updates.
+- Updates to our bitmap/vsprintf libs that have significantly improved runtime performance.
+- Bettery heat consumption. Changed the thermal driver to use the boot cpu in order to manage heat when the phone is in idle and the secondary cores are sleeping.
+- Smooth and stable baby.
+- Can be found in MachineX Rom by the awesome @Andycar found here: https://forum.xda-developers.com/gal...-apps-t3573009
+
 UPDATES - Mark91 - March 14, 2017
 CHANGELOG:
 - Better sequencing, half-hacked by me in order to allow the sched clock to use non-locking, 64 bit, high-resolution timers.

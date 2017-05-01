@@ -8,6 +8,27 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark93 - April 29, 2017
+CHANGELOG:
+- I'm back!
+- Rewrote Intelliplug.
+- Added some code optimization to sound control driver.
+- Backported workqueues directly from 4.11 mainline kernel.
+- Got rid of partial suspend/resume in lieu of the more superior mainline method.
+- Updated cgroups and driver core to roughly linux 3.16ish.
+- Updated scheduling, rcu, locking, timekeeping, and more directly to 3.18.
+- Made CPU BOOST a simple, single boost driver.
+- Updated power drivers/suspend/sleep core to 4.xxxxxxxx....ish? (if life gives you lemons, back port wakeup-irqs from linux 4.3)
+- Built a semi-custom/frankenstein of a new gpio_key input driver, including a (not-tested!) shutoff bypass for hall detection (flip cover).
+- Added a bypass for aicl (samsung's method of lowering the charging steps).
+- Cleaned up/fixed up some synapse work.
+- Added a master switch to franciscofranco's neat wakeup source blocker.
+- Ported MDNIE HIJACK from the Note 3!!!!!!!!!!!!!!!!!!!!!!!! thanks again upintheair/yank555!
+- Updated toolchain to GCC 6.3.1 hardfloat.
+- Added my own fun little governor, Whiskyactive.
+- More that I probably forget, and more to come.
+- Wifi hotspot disconnect issue still persists, but i'd like to think that one day it will be solved.... also battery life isn't...great out of the box, but that's what thinks like max screen off hard limit are for...
+
 UPDATES - Mark92 - March 17, 2017
 CHANGELOG:
 - Simplified and streamlined the Alucard Hotplug driver.

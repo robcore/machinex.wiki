@@ -8,6 +8,12 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 
 Older Updates:
 
+UPDATES - Mark94 - May 1, 2017
+CHANGELOG:
+- Refactored cpu-boost driver, it is basically the Galaxy S8 driver.
+- Included the Sec Touchkey flip mode function in the Flip Cover Bypass, theoretically it *should* do the trick now.
+- Disabled WALT (window assisted load tracking) in favour of regular CPU utilization scheduling. Thus far it seems to be better for cpu scaling, scheduling and battery. We can monitor this and see if we like it. Personally, I think the UI is a fair bit snappier now.
+
 UPDATES - Mark93 - April 29, 2017
 CHANGELOG:
 - I'm back!

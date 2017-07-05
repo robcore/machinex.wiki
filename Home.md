@@ -7,6 +7,11 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+UPDATES - Mark95 - May 4, 2017
+CHANGELOG:
+- Fixed the scheduling panic by bring back WALT (window-assisted load tracking).
+- Continued backporting the core from 4.x mainline.
+- Made this one snappy :)
 
 UPDATES - Mark94 - May 1, 2017
 CHANGELOG:

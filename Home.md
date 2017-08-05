@@ -7,6 +7,25 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+UPDATES - Mark96 - July 5, 2017
+CHANGELOG:
+- 10000 patches later and...
+- FULLY BACKPORTED cpufreq core from mainline 4.12 kernel. Got rid of old custom governors as now none of them are designed to interact with our base. So we have the basics, and the new SCHEDUTIL governor from mainline. Also, ALL CORES are tunable INDEPENDANTLY from one another.
+- Fixed any and all panics.
+- backported pretty much our entire core api from 4.12.
+- Upstreamed our block management to linux 3.18, including io schedulers and the new multiqueue block management api.
+- A bunch of cool new tweaks and tunables in Synapse. Synapse itself has been OPTIMIZED to reduce memory footprint and system load.
+- Brought back power efficient workqueues.
+- Removed scsi-wait-scan module which does nothing.
+- FIXED WIFI HOTSPOT
+- Rebuilt MDNIE which now has hijack capability AND a "lock" which is fully stable.
+- MANY under the hood updates, fixes, and tweaks.
+- Updated Intelliplug to make it faster and cleaner. Removed some of the more problematic hotplug drivers that became outdated once I updated the cpu core code.
+- Updated POWERSUSPEND entirely, now named PROMETHEOUS. It is now a part of the power core and will call suspend suspend directly, unless music is playing, the device is charging, or you disable the setting in Synapse.
+- HBM high brightness mode is now DETACHED from autobrightness, so the two are independant from one another and screen fixes shouldn't be as relevant.
+- The kernel now removes/changes some problematic build.prop "tweaks" upon install.
+- So much more, I will update this if i remember other important stuff.
+
 UPDATES - Mark95 - May 4, 2017
 CHANGELOG:
 - Fixed the scheduling panic by bring back WALT (window-assisted load tracking).

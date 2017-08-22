@@ -7,6 +7,22 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+UPDATES - Mark97 - August 5, 2017
+CHANGELOG:
+- Merged in the updates from QG1 sources, and updated the ramdisk to QG1 as well!
+- Removed Interactive. Schedutil does the same job but better, and Interactive is still too buggy to be useful. I WILL work on improving it in order to bring it back in the future.
+- Synced CPUFREQ, CPU, POWER ALL up to date with the latest 4.13 sources.
+- Introducing Sweep2Sleep! If i get Sweep2Wake working, you'll be the first to know.
+- Updated the Fauxsound/Soundengine! I've wanted to do this for years, but the driver now does all of the calculations on its own, so you can simply write the value you want to the sysfs interface without having to make any fancy calculations.
+- Upstreamed cgroup/fs to 3.18 (ish), and finally got idr_alloc working for our id calculations!
+- All installations are now done within the recovery. First boot is no longer as timely or resource taxing!
+- Brought back power efficient workqueues.
+- Added some vibration control interfaces to regular functions, see Synapse for details.
+- Wrote a NEW driver called CPU Hardplug. Hardplug is a system-wide, core control driver that allows you to choose which cores are usable during both screen on and screen off.
+- Personally updated the entire power framework, so that EVERYTHING is suspended in reverse order of how it was registered, and resumed in regular init order. This way, the ordering of all bringup/teardown matches boot/shutdown. Everything suspend related is WAY smoother.
+- Overall Stability updates.
+- So much more, I will update this if i remember other important stuff.
+
 UPDATES - Mark96 - July 5, 2017
 CHANGELOG:
 - 10000 patches later and...

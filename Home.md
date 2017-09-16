@@ -7,6 +7,18 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+UPDATES - Mark98 - August 22, 2017
+CHANGELOG:
+- Fixed a one off issue that would cause a strange effect if mdnie was initialized before the framebuffer itself, resulting in a strange glowing splash screen.
+- Fixed Hardplug not sticking.
+- Some nifty updates to how intelli plug and cpuboost receive notification of touch input. Instead of connecting to the generic handler service, I put hooks in the actual drivers for our specific needs (this means we will be able to expand our usecases for cpu/hotplug boosting as time goes on).
+- More updates from mainline as they come in.
+- Did some work on the synaptics touchscreen driver.
+- Did some modem work.
+- Fixed a MAJOR stall issue in the lowmemorykiller, and basically just took the S7's LMK for the most part.
+- Memory updates.
+- Built using my OWN toolchain.
+
 UPDATES - Mark97 - August 5, 2017
 CHANGELOG:
 - Merged in the updates from QG1 sources, and updated the ramdisk to QG1 as well!

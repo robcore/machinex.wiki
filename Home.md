@@ -7,6 +7,22 @@ http://forum.xda-developers.com/galaxy-s4/i9505-develop/kernel-t3455219
 */
 
 Older Updates:
+
+UPDATES - Mark99-Next - September 16, 2017
+CHANGELOG:
+- Patched the kernel-side vulnerability to the blueborne security issue.
+- Added a nifty fix in ramdisk to clear the cache which, for some reason, was intermittently preventing the device from sleeping after boot without clearing memory first.
+
+UPDATES - Mark99 - September 16, 2017
+CHANGELOG:
+- Updated memory management, zswap, and filesystems to linux 3.18.
+- Updated Cpufreq, workqueues, smp, cpu hotplug, cpuidle, rcu, and power management to linux 4.14.
+- Various bugfixes and stability patches.
+- Updates to Prometheus (powersuspend), as well as Intelliplug.
+- updates to sdcardfs, logspam cleanups, ramdisk updates.
+- Built using my own toolchain, 6.3.0 hardfloat, cortex-A15 optimized (it is similiar enough to krait to give us an edge)
+- I imagine some more...
+
 UPDATES - Mark98 - August 22, 2017
 CHANGELOG:
 - Fixed a one off issue that would cause a strange effect if mdnie was initialized before the framebuffer itself, resulting in a strange glowing splash screen.
